@@ -29,16 +29,15 @@
                         <div class="comments-section">
                             <h3>Comments (3)</h3>
                             <div class="comments-list">
+                                @foreach ($newsItem->comments as $comment)
                                 <div class="comment">
                                     <div class="comment-meta">
-                                        <span class="comment-author">Alex Chen</span>
-                                        <span class="comment-date">Sep 18, 2025</span>
+                                        <span class="comment-author">{{$comment->users->UserName}}</span>
+                                        <span class="comment-date">{{ $comment->InsertDate  }}</span>
                                     </div>
-                                    <p class="comment-text">This is truly groundbreaking! I hope this technology becomes
-                                        widely
-                                        available soon.</p>
+                                    <p class="comment-text">{{ $comment->Description }}</p>
                                 </div>
-
+                                @endforeach
 
                             </div>
 

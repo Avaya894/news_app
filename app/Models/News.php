@@ -29,7 +29,11 @@ class News extends Model
         return $this->belongsTo(User::class, 'UserUUID', 'UserUUID');
     }
 
-        public static function boot()
+    public function comments() {
+        return $this->hasMany(Comment::class, 'NewsUUID', 'NewsUUID');
+    }
+
+    public static function boot()
     {
         parent::boot();
 
