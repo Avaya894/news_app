@@ -1,0 +1,41 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
+
+class News extends Model
+{
+    protected $primaryKey = 'NewsUUID';
+    public $incrementing = false;
+    public $timestamps = true; // no InsertDate/ModifyDate in your schema
+    protected $keyType = 'string';
+
+    const CREATED_AT = 'InsertDate';
+    const UPDATED_AT = 'ModifyDate';
+
+    protected $fillable = [
+        'Title',
+        'Description',
+        'Status',
+        'InsertPersonId',
+        'ModifyPersonId',
+        'UserUUID'
+    ];
+
+    public function users()
+    {
+        return $this->belongsTo(User::class, 'UserUUID', 'UserUUID');
+    }
+
+        public static function boot()
+    {
+        parent::boot();
+
+        // Run before a model is created
+        static::creating(function ($model) {
+            $model->NewsUUID = Str::uuid();
+        });
+    }
+}

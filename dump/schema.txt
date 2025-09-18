@@ -1,0 +1,10 @@
+# News Application : Posts, Comments, People (how many)
+# User will Post  
+# Other User can view the Post 
+# Other User can Comment on the Post 
+
+News(NewUID, Title, Description, InsertPersonId, InsertDate, ModifyPersonId, ModifyDate)
+User(UserUID, Username, Password, InsertPersonId, InsertDate, ModifyPersonId, ModifyDate)
+Comment (CommentUID, CommentDescription, PostId, UserId, InsertDate, ModifyDate)
+
+Ord@2025#2082
