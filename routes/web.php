@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CommentController;
 use App\Http\Controllers\NewsController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
@@ -21,3 +22,7 @@ Route::prefix('/news')->group(function(){
     Route::put('/update/{newsuuid}', [NewsController::class, 'updateSave'])->name('news.update.save');
 });
 
+Route::prefix('/comment')->group(function(){
+    // Route::get('/', [UserController::class, 'index'])->name('user.index');
+    Route::post('/store', [CommentController::class, 'store'])->name('comment.store');
+});

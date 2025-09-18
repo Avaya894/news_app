@@ -26,7 +26,7 @@ class UpdateNewsRequest extends FormRequest
             'Title' => [
                 'required',
                 'string',
-                'max:255',
+                'max:5000',
                 Rule::unique('news', 'Title')->ignore($this->route('newsuuid'), 'NewsUUID')
             ],
             'Description' => 'required|string|max:255',

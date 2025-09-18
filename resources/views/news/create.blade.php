@@ -1,19 +1,44 @@
 <x-layout>
-    <h1>News Dashboard</h1>
-    <form action=" {{ route('news.store') }}" method="POST">
-        @csrf
-        @error('Title')
-            <div>{{ $message }}</div>
-        @enderror
-        <label for="newstitle">Title:</label>
-        <input type="text" id="newstitle" name="Title" placeholder="Title">
-        <br>
-        <label for="newsdescription">Description</label>
-        <input type="text" id="newsdescription" name="Description" placeholder="Description">
-        @error('Description')
-            <div>{{ $message }}</div>
-        @enderror
-        <button type="submit">Submit</button>
-    </form>
+
+<div class="container">
+    <header>
+        <h1>News Dashboard</h1>
+        <a href="{{ route('news.index') }}" class="btn btn-secondary">Back to News</a>
+    </header>
+
+    <main class="form-page">
+        <div class="form-container">
+            <h2>Add New News Article</h2>
+            <form class="news-form"action=" {{ route('news.store') }}" method="POST">
+                @csrf
+                @error('Title')
+                    <div>{{ $message }}</div>
+                @enderror
+                <div class="form-group">
+                    <label for="title">Title <span class="required">*</span></label>
+                    <input type="text" id="title" name="Title" placeholder="Enter news title" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description <span class="required">*</span></label>
+                    <textarea id="description" name="Description" rows="8" placeholder="Enter detailed news description"
+                        required></textarea>
+                    <div class="textarea-footer">
+                        <span class="word-count">0/5000 words</span>
+                    </div>
+                </div>
+                @error('Description')
+                    <div>{{ $message }}</div>
+                @enderror
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Publish News</button>
+                    <a href="{{ route('news.index') }}"><button type="button" class="btn btn-danger">Cancel</button></a>
+                </div>
+            </form>
+        </div>
+    </main>
+</div>
+
 
 </x-layout>

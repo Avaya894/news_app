@@ -23,7 +23,7 @@ class CreateNewsRequest extends FormRequest
     {
         return [
             'Title' => 'required|string|max:255|unique:news,Title',
-            'Description' => 'required|string|max:255',
+            'Description' => 'required|string|max:5000',
         ];
     }
 

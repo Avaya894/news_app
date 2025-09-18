@@ -24,7 +24,7 @@ class NewsController extends Controller
     public function store(CreateNewsRequest $request)
     {
         $validatedRequest = $request->validated();
-        
+
         $user = User::where('UserName', 'admin')->first();
 
         $news = News::create(
@@ -37,7 +37,7 @@ class NewsController extends Controller
             ]
         );
 
-        return redirect()->back()->with('success', 'News created successfully!');
+        return redirect()->route('news.index')->with('success', 'News created successfully!');
     }
 
     public function edit(Request $request, $newsuuid)
