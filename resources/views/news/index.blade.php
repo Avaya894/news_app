@@ -22,7 +22,7 @@
                             <p class="news-description">{{ $newsItem->Description }}</p>
                             <div class="news-meta">
                                 <span class="author">By {{ $newsItem->users->UserName }}</span>
-                                <span class="date">{{ $newsItem->InsertDate }}</span>
+                                <span class="date">{{ $newsItem->InsertDate->format('d M, Y') }}</span>
                             </div>
                         </div>
 
@@ -33,7 +33,7 @@
                                 <div class="comment">
                                     <div class="comment-meta">
                                         <span class="comment-author">{{$comment->users->UserName}}</span>
-                                        <span class="comment-date">{{ $comment->InsertDate  }}</span>
+                                        <span class="comment-date">{{ $comment->InsertDate->format('d M, Y')  }}</span>
                                     </div>
                                     <p class="comment-text">{{ $comment->Description }}</p>
                                 </div>

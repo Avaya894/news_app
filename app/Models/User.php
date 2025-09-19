@@ -2,11 +2,13 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Support\Str;
 
 class User extends Authenticatable
 {
+    use HasFactory;
     public $incrementing = false;
     protected $primaryKey = 'UserUUID';
     public $timestamps = true;
