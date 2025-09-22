@@ -26,6 +26,22 @@ class User extends Authenticatable
 
     protected $hidden = ['Password'];
 
+    protected $casts = [
+        'UserName' => 'string',
+        'Password' => 'hashed',
+        'Status' => 'string'
+    ];
+
+    public function comments()
+    {
+        return $this->hasMany(Comment::class, 'UserUUID', 'UserUUID');
+    }
+
+    public function news()
+    {
+        return $this->hasMany(News::class, 'UserUUID', 'UserUUID');
+    }
+
     public static function boot()
     {
         parent::boot();
@@ -35,5 +51,16 @@ class User extends Authenticatable
             $model->UserUUID = Str::uuid();
         });
     }
+
+    public function getAuthIdentifierName()
+    {
+        return $this->getKeyName();
+    }
+
+    public function getAuthPassword()
+    {
+        return $this->Password;
+    }
+
 }
 

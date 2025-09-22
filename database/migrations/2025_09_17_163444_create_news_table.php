@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('news', function (Blueprint $table) {
             $table->uuid('NewsUUID')->primary();
             $table->string('Title');
-            $table->string('Description');
+            $table->text('Description');
             $table->enum('Status', ['A', 'I', 'X']);
             $table->uuid('InsertPersonUUID')->nullable();
             $table->uuid('ModifyPersonUUID')->nullable();

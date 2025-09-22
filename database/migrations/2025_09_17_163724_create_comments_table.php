@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('comments', function (Blueprint $table) {
             $table->uuid('CommentUUID')->primary();
-            $table->string('Description');
+            $table->text('Description');
             $table->enum('Status', ['A', 'I', 'X']);
             $table->uuid('InsertPersonUUID')->nullable();
             $table->uuid('ModifyPersonUUID')->nullable();
@@ -33,3 +33,4 @@ return new class extends Migration
         Schema::dropIfExists('comments');
     }
 };
+

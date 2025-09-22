@@ -1,8 +1,13 @@
 <x-layout>
-
+@auth
     <div class="container">
         <header>
             <h1>News Dashboard</h1>
+            <h3>Welcome! User 1</h3>
+            <form method="POST" action={{ route('logout') }}>
+                @csrf
+                <button type="submit" class="btn btn-secondary">Logout</button>
+            </form>
             <a href="{{ route('news.create') }}" class="btn btn-primary">Add News</a>
         </header>
 
@@ -30,13 +35,13 @@
                             <h3>Comments (3)</h3>
                             <div class="comments-list">
                                 @foreach ($newsItem->comments as $comment)
-                                <div class="comment">
-                                    <div class="comment-meta">
-                                        <span class="comment-author">{{$comment->users->UserName}}</span>
-                                        <span class="comment-date">{{ $comment->InsertDate->format('d M, Y')  }}</span>
+                                    <div class="comment">
+                                        <div class="comment-meta">
+                                            <span class="comment-author">{{$comment->users->UserName}}</span>
+                                            <span class="comment-date">{{ $comment->InsertDate->format('d M, Y')  }}</span>
+                                        </div>
+                                        <p class="comment-text">{{ $comment->Description }}</p>
                                     </div>
-                                    <p class="comment-text">{{ $comment->Description }}</p>
-                                </div>
                                 @endforeach
 
                             </div>
@@ -59,5 +64,11 @@
             </div>
         </main>
     </div>
+@endauth
 
+@guest
+<h3>Please login to view the news!</h3>
+<a href="{{ route('login') }}" class="btn btn-primary">Login</a>
+<a href="{{ route('register') }}" class="btn btn-primary">Register</a>
+@endguest
 </x-layout>

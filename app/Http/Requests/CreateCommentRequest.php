@@ -7,7 +7,7 @@ use Illuminate\Validation\Rule;
 
 class CreateCommentRequest extends FormRequest
 {
-        /**
+    /**
      * Determine if the user is authorized to make this request.
      */
     public function authorize(): bool
@@ -33,7 +33,8 @@ class CreateCommentRequest extends FormRequest
         ];
     }
 
-    public function messages() {
+    public function messages()
+    {
         return [
             'Description.required' => 'The description field is required.',
             'Description.max' => 'The description may not be greater than 255 characters.',

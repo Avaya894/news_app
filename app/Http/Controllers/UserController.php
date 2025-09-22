@@ -5,24 +5,28 @@ namespace App\Http\Controllers;
 use App\Http\Requests\CreateUserRequest;
 use Illuminate\Http\Request;
 use App\Models\User;
+use Illuminate\Support\Facades\Hash;
 
 class UserController extends Controller
 {
+    // Index() -> Lists all the users
     public function index(){
-        return view('user.index');
+        return view('auth.index');
     }
 
+    // Store() -> Creates a new user 
     public function store(CreateUserRequest $request){
+        // Validates the request data (Username, Password)
         $validatedRequest = $request->validated();
 
-        // dd($validatedRequest);
-
+        // Creates new user in the database
         $user = User::create([
             'UserName' => $validatedRequest['UserName'],
-            'Password' => $validatedRequest['Password'],
+            'Password' => Hash::make($validatedRequest['Password']),
             'Status' => 'A'
         ]);
 
-        return redirect()->back()->with('success', 'User created successfully!');
+        // Redirect to view('news.index')
+        return redirect()->route('news.index')->with('success', 'User created successfully!');
     }
 }

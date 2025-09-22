@@ -34,6 +34,10 @@ class News extends Model
     public function comments() {
         return $this->hasMany(Comment::class, 'NewsUUID', 'NewsUUID');
     }
+    
+    // public function comments() {
+    //     return $this->hasOne(Comment::class, 'NewsUUID', 'NewsUUID');
+    // }
 
     public static function boot()
     {

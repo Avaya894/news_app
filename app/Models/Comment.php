@@ -29,7 +29,7 @@ class Comment extends Model
 
     public function users()
     {
-        return $this->hasOne(User::class, 'UserUUID', 'UserUUID');
+        return $this->belongsTo(User::class, 'UserUUID', 'UserUUID');
     }
 
     public function news() {
