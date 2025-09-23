@@ -4,8 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      */
@@ -15,7 +14,8 @@ return new class extends Migration
             $table->uuid('NewsUUID')->primary();
             $table->string('Title');
             $table->text('Description');
-            $table->enum('Status', ['A', 'I', 'X']);
+            $table->enum('Status', ['On', 'Off'])->default('On');
+            $table->enum('Publish', ['Published', 'Unpublished'])->default('Unpublished')->nullable();
             $table->uuid('InsertPersonUUID')->nullable();
             $table->uuid('ModifyPersonUUID')->nullable();
             $table->timestamp('InsertDate')->useCurrent();

@@ -19,7 +19,7 @@ class UserSeeder extends Seeder
         User::create([
             'UserName' => 'admin',
             'Password' => 'password', 
-            'Status' => 'A',
+            'Status' => 'On',
             'UserUUID' => Str::uuid(),
             'InsertDate' => now(),
             'ModifyDate' => now(),

@@ -30,7 +30,7 @@ class CommentController extends Controller
             [
                 'NewsUUID' => $validatedRequest['NewsUUID'],
                 'Description' => $validatedRequest['Description'],
-                'Status' => 'A',
+                'Status' => 'On',
                 'UserUUID' => $user->UserUUID
             ]
         );

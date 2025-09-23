@@ -47,9 +47,9 @@ class NewsController extends Controller
             [
                 'Title' => $validatedRequest['Title'],
                 'Description' => $validatedRequest['Description'],
-                'Status' => 'A',
-                'UserUUID' => $user->UserUUID
-
+                'Status' => 'On',
+                'UserUUID' => $user->UserUUID,
+                'Publish' => $validatedRequest['Publish']
             ]
         );
 
@@ -78,6 +78,8 @@ class NewsController extends Controller
         // Update the news item with new data
         $news->Title = $validatedRequest['Title'];
         $news->Description = $validatedRequest['Description'];
+        $news->Publish = $validatedRequest['Publish'];
+
         $news->save();
 
         // Redirect to view('news.index')

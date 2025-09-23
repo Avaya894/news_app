@@ -32,7 +32,6 @@ Route::prefix('/news')->group(function () {
 })->middleware('auth');
 
 Route::prefix('/comment')->group(function () {
-    // Route::get('/', [UserController::class, 'index'])->name('user.index');
     Route::post('/store', [CommentController::class, 'store'])->name('comment.store');
 });
 

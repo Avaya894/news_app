@@ -24,7 +24,7 @@ class UserFactory extends Factory
         return [
             'UserName' => fake()->name(),
             'Password' => 'password', 
-            'Status' => 'A',
+            'Status' => 'On',
             'UserUUID' => Str::uuid(),
             'InsertDate' => now(),
             'ModifyDate' => now(),

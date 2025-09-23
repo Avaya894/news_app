@@ -36,7 +36,7 @@ class CategoryController extends Controller
         ]);
 
         // Redirect to view('news.index')
-        return redirect()->route('news.index')->with('success', 'Category created successfully!');
+        return redirect()->route('category.index')->with('success', 'Category created successfully!');
     }
 
     public function edit(Request $request, $categoryuuid){

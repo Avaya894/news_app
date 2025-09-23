@@ -24,7 +24,8 @@ class News extends Model
         'InsertPersonId',
         'ModifyPersonId',
         'UserUUID',
-        'CategoryUUID'
+        'CategoryUUID',
+        'Publish'
     ];
 
     public function users()
@@ -36,7 +37,7 @@ class News extends Model
         return $this->hasMany(Comment::class, 'NewsUUID', 'NewsUUID');
     }
     
-    public function news(){
+    public function category(){
         return $this->belongsTo(Category::class, 'CategoryUUID', 'CategoryUUID');
     }
 

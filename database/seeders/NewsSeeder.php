@@ -22,7 +22,8 @@ class NewsSeeder extends Seeder
         $news = News::create([
             'Title' => 'Test News from Factory',
             'Description' => 'This is the test news from the factory',
-            'Status' => 'A',
+            'Status' => 'On',
+            'Publish' => 'Unpublished',
             'UserUUID' => User::factory()->create()->UserUUID,
             'InsertPersonUUID' => null,
             'ModifyPersonUUID' => null,

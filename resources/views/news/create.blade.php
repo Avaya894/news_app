@@ -31,8 +31,16 @@
                             <div>{{ $message }}</div>
                         @enderror
 
+                        <div class="form-group">
+                            <label for="published">Publish Status <span class="required">*</span></label>
+                            <select name="Publish" id="published" class="btn btn-secondary" required>
+                                <option value="Published">Publish</option>
+                                <option value="Unpublished">Unpublish</option>
+                            </select>
+                        </div>
+
                         <div class="form-actions">
-                            <button type="submit" class="btn btn-primary">Publish News</button>
+                            <button type="submit" class="btn btn-primary">Submit</button>
                             <a href="{{ route('news.index') }}"><button type="button"
                                     class="btn btn-danger">Cancel</button></a>
                         </div>

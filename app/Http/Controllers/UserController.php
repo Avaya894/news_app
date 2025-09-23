@@ -23,7 +23,7 @@ class UserController extends Controller
         $user = User::create([
             'UserName' => $validatedRequest['UserName'],
             'Password' => Hash::make($validatedRequest['Password']),
-            'Status' => 'A'
+            'Status' => 'On'
         ]);
 
         // Redirect to view('news.index')

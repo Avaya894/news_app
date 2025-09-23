@@ -8,7 +8,7 @@
 
             <main class="form-page">
                 <div class="form-container">
-                    <h2>Add News Article</h2>
+                    <h2>Edit News Article</h2>
                     <form class="news-form" action=" {{ route('news.update.save', $news->NewsUUID) }}" method="POST">
                         @csrf
                         @method('PUT')
@@ -31,6 +31,14 @@
                         @error('Description')
                             <div>{{ $message }}</div>
                         @enderror
+
+                        <div class="form-group">
+                            <label for="published">Publish Status <span class="required">*</span></label>
+                            <select name="Publish" id="published" class="btn btn-secondary" required>
+                                <option value="Published">Publish</option>
+                                <option value="Unpublished">Unpublish</option>
+                            </select>
+                        </div>
 
                         <div class="form-actions">
                             <button type="submit" class="btn btn-primary">Submit</button>

@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('comments', function (Blueprint $table) {
             $table->uuid('CommentUUID')->primary();
             $table->text('Description');
-            $table->enum('Status', ['A', 'I', 'X']);
+            $table->enum('Status', ['On', 'Off'])->default('On');
             $table->uuid('InsertPersonUUID')->nullable();
             $table->uuid('ModifyPersonUUID')->nullable();
             $table->timestamp('InsertDate')->useCurrent();

@@ -15,7 +15,7 @@ return new class extends Migration
             $table->uuid('UserUUID')->primary();
             $table->string('UserName');
             $table->string('Password');
-            $table->enum('Status', ['A', 'I', 'X']);
+            $table->enum('Status', ['On', 'Off'])->default('On');
             $table->uuid('InsertPersonUUID')->nullable();
             $table->uuid('ModifyPersonUUID')->nullable();
             $table->timestamp('InsertDate')->useCurrent();

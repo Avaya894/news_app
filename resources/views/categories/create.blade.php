@@ -29,7 +29,7 @@
 
                         <div class="form-actions">
                             <button type="submit" class="btn btn-primary">Add Category</button>
-                            <a href="{{ route('news.index') }}"><button type="button"
+                            <a href="{{ route('category.index') }}"><button type="button"
                                     class="btn btn-danger">Cancel</button></a>
                         </div>
                     </form>

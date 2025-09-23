@@ -24,6 +24,7 @@ class StoreNewsRequest extends FormRequest
         return [
             'Title' => 'required|string|max:255|unique:news,Title',
             'Description' => 'required|string|max:5000',
+            'Publish' => 'required|string|max:255'
         ];
     }
 

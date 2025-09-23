@@ -30,6 +30,7 @@ class UpdateNewsRequest extends FormRequest
                 Rule::unique('news', 'Title')->ignore($this->route('newsuuid'), 'NewsUUID')
             ],
             'Description' => 'required|string|max:255',
+            'Publish' => 'required|string|max:255'
         ];
     }
 

@@ -23,7 +23,7 @@ class CommentFactory extends Factory
             'NewsUUID' => News::factory(),       
             'UserUUID' => User::factory(),
             'Description' => $this->faker->sentence(12),
-            'Status' => 'A',
+            'Status' => 'On',
             'InsertPersonUUID' => null,
             'ModifyPersonUUID' => null,
             'InsertDate' => now(),
