@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\DestroyCommentRequest;
+use App\Http\Requests\FetchCommentRequest;
 use App\Http\Requests\StoreCommentRequest;
+use App\Http\Requests\UpdateCommentRequest;
 use App\Models\Comment;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -39,22 +42,54 @@ class CommentController extends Controller
         return redirect()->route('news.index')->with('success', 'Comments created successfully!');
     }
 
-    // public function edit(Request $request, $newsuuid)
-    // {
-    //     $news = News::where('NewsUUID', $newsuuid)->first();
-    //     return view('news.edit', compact('news'));
-    // }
+    public function show(FetchCommentRequest $request, $commentuuid)
+    {
+        // Validates the request data (CommentUUID)
+        $validatedRequest = $request->validated();
 
-    // public function updateSave(UpdateNewsRequest $request, $newsuuid)
-    // {
-    //     $validatedRequest = $request->validated();
+        // Get the comment for the given CommentUUID
+        $comment = Comment::where('CommentUUID', $validatedRequest['CommentUUID'])->first();
 
-    //     $news = News::where('NewsUUID', $newsuuid)->first();
-        
-    //     $news->Title = $validatedRequest['Title'];
-    //     $news->Description = $validatedRequest['Description'];
-    //     $news->save();
+        return view('comments.show', compact('comment'));
+    }
 
-    //     return redirect()->route('news.index')->with('success', 'News edited successfully!');
-    // }
+    // Edit() -> Show the form to edit Comment
+    public function edit(Request $request, )
+    {
+        // Shows the edit form
+        return view('comments.edit');
+    }
+
+    // Update() -> Updates the comment 
+    public function update(UpdateCommentRequest $request, $commentuuid)
+    {
+        // Validates the request data (NewUUID, Description)
+        $validatedRequest = $request->validated();
+
+        // Gets the comment item for the given NewsUUID
+        $comment = Comment::where('NewsUUID', $validatedRequest['NewsUUID'])->first();
+
+        // Update the comment item with new data
+        $comment->Description = $validatedRequest['Description'];
+        $comment->save();
+
+        // Redirect to view('news.index')
+        return redirect()->route('news.index')->with('success', 'Comment edited successfully!');
+    }
+
+    // Delete() -> Soft deletes a Comment
+    public function destroy(DestroyCommentRequest $request)
+    {
+        // Validates the request data (CommentUUID)
+        $validatedRequest = $request->validated();
+
+        // Get the comment for the given CommentUUID
+        $comment = Comment::where('CommentUUID', $validatedRequest['CommentUUID'])->first();
+
+        // Soft delete the comment
+        $comment->delete();
+
+        // Redirect to view('news.index')
+        return redirect()->route('news.index')->with('success', 'Comment deleted successfully!');
+    }
 }

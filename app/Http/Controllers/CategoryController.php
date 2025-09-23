@@ -19,11 +19,13 @@ class CategoryController extends Controller
         return view('categories.index', compact('categories'));
     }
 
+    // Shows the form to create Category
     public function create(Request $request){
         // Shows the create Category form
         return view('categories.create');
     }
 
+    // Store() -> Creates new Category
     public function store(StoreCategoryRequest $request){
         // Validates the request data (Category, Tags)
         $validated_data = $request->validated();
@@ -39,6 +41,7 @@ class CategoryController extends Controller
         return redirect()->route('category.index')->with('success', 'Category created successfully!');
     }
 
+    // Edit() -> Shows the form edit Category
     public function edit(Request $request, $categoryuuid){
         // Get the category for the given CategorUUID
         $category = Category::where('CategoryUUID', $categoryuuid)->first();
@@ -47,6 +50,7 @@ class CategoryController extends Controller
         return view('categories.edit', compact('category'));
     }
 
+    // Update() -> Updates the Category 
     public function update(UpdateCategoryRequest $request, $categoryuuid){
         // Validates the request data (Category, Tags)
         $validatedRequest = $request->validated();
@@ -64,6 +68,7 @@ class CategoryController extends Controller
         return redirect()->route('category.index')->with('success', 'Category edited successfully!');
     }
 
+    // Delete() -> Soft deletes a Category
     public function destroy(DestroyCategoryRequest $request){
         // Validates the request data (Category, Tags)
         $validatedRequest = $request->validated();
@@ -77,5 +82,4 @@ class CategoryController extends Controller
         // Redirect to view('category.index')
         return redirect()->route('category.index')->with('success', 'Category edited successfully!');
     }
-
 }

@@ -20,6 +20,8 @@ class StoreCommentRequest extends FormRequest
      *
      * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
      */
+
+    // Validates if POST Request contains (NewsUUID, UserName, Description)
     public function rules(): array
     {
         return [
