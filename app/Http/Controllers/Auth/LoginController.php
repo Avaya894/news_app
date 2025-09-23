@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\LoginRequest;
+use App\Http\Requests\StoreLoginRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -16,7 +16,7 @@ class LoginController extends Controller
     }
 
     // Store() -> Authenticates the user
-    public function store(LoginRequest $request)
+    public function store(StoreLoginRequest $request)
     {
         // Validates the request data (UserName, Password)
         $credentials = $request->validated();
@@ -30,20 +30,22 @@ class LoginController extends Controller
         ) {
             $request->session()->regenerate();
 
-            // dd(
-            //     Auth::check(),  // true/false
-            //     Auth::id(),     // should show UUID
-            //     Auth::user()    // should dump user model
-            // );
+            // Debug 
+            /*
+            dd(
+                Auth::check(),  // true/false
+                Auth::id(),     // should show UUID
+                Auth::user()    // should dump user model
+            );
+            */
 
-            return redirect()->route('news.index')->with('success', 'Successfully logged in!');
+            return redirect()->intended(route('news.index'))->with('success', 'Successfully logged in!');
         } else {
+            // Redirect back to login page + Error
             return back()
                 ->withErrors([
                     'username' => 'The provided credentials do not match our records.',
                 ]);
-
-            // return redirect()->route('login')->with('failed', 'Failed to log in!');
         }
     }
 }

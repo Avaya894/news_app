@@ -3,10 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Str;
 
 class Category extends Model
 {
+    use SoftDeletes;
     public $incrementing = false;
     protected $primaryKey = 'CategoryUUID';
     protected $keyType = 'string';
@@ -19,9 +21,19 @@ class Category extends Model
         'Category',
         'Tags',
         'Status',
+        'NewsUUID',
         'InsertPersonId',
         'ModifyPersonId'
     ];
+
+    protected $casts = [
+        'Category' => 'string',
+        'Tags' => 'string'
+    ];
+
+    public function news(){
+        return $this->hasMany(News::class, 'NewsUUID', 'NewsUUID');
+    }
 
      public static function boot()
     {

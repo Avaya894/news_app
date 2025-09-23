@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\CreateUserRequest;
+use App\Http\Requests\StoreUserRequest;
 use Illuminate\Http\Request;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
@@ -15,7 +15,7 @@ class UserController extends Controller
     }
 
     // Store() -> Creates a new user 
-    public function store(CreateUserRequest $request){
+    public function store(StoreUserRequest $request){
         // Validates the request data (Username, Password)
         $validatedRequest = $request->validated();
 

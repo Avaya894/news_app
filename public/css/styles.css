@@ -336,3 +336,29 @@ header h1 {
     flex-direction: row;
     justify-content: space-between;
 }
+
+.category-header{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.category-card {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    padding: 10px;
+    margin: 10px;
+}
+
+.category-actions {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+}
+
+.m-4{
+    margin-left: 10px;
+}

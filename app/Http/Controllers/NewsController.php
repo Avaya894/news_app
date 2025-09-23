@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\CreateNewsRequest;
+use App\Http\Requests\StoreNewsRequest;
 use App\Http\Requests\UpdateNewsRequest;
 use App\Models\News;
 use App\Models\User;
@@ -34,7 +34,7 @@ class NewsController extends Controller
     }
 
     // Store() -> Creates a new news item
-    public function store(CreateNewsRequest $request)
+    public function store(StoreNewsRequest $request)
     {
         // Validates the request data (Title, Description)
         $validatedRequest = $request->validated();

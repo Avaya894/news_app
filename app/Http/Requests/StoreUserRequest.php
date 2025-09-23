@@ -3,9 +3,8 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 
-class LoginRequest extends FormRequest
+class StoreUserRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -23,14 +22,14 @@ class LoginRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'UserName' => 'required|string|max:255|exists:users,UserName',
+            'UserName' => 'required|string|max:255|unique:users,UserName',
             'Password' => 'required|string|max:255'
         ];
     }
 
     public function messages() {
         return [
-            'UserName.exists' => "The username doesn't exists"
+            'UserName.unique' => 'The username has already been taken'
         ];
     }
 }

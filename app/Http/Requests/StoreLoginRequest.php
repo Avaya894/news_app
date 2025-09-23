@@ -3,8 +3,9 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
-class CreateNewsRequest extends FormRequest
+class StoreLoginRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -22,17 +23,14 @@ class CreateNewsRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'Title' => 'required|string|max:255|unique:news,Title',
-            'Description' => 'required|string|max:5000',
+            'UserName' => 'required|string|max:255|exists:users,UserName',
+            'Password' => 'required|string|max:255'
         ];
     }
 
     public function messages() {
         return [
-            'Title.required' => 'The title field is required.',
-            'Title.unique' => 'The title has already been taken.',
-            'Description.required' => 'The description field is required.',
-            'Description.max' => 'The description may not be greater than 255 characters.',
+            'UserName.exists' => "The username doesn't exists"
         ];
     }
 }

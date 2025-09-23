@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\CreateCommentRequest;
+use App\Http\Requests\StoreCommentRequest;
 use App\Models\Comment;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -17,7 +17,7 @@ class CommentController extends Controller
     }
 
     // Store() -> Creates a new comment for a news item
-    public function store(CreateCommentRequest $request)
+    public function store(StoreCommentRequest $request)
     {
         // Validates the request data (NewsUUID, UserName, Description)
         $validatedRequest = $request->validated();

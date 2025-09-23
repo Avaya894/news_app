@@ -4,7 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class CreateUserRequest extends FormRequest
+class StoreNewsRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -22,14 +22,17 @@ class CreateUserRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'UserName' => 'required|string|max:255|unique:users,UserName',
-            'Password' => 'required|string|max:255'
+            'Title' => 'required|string|max:255|unique:news,Title',
+            'Description' => 'required|string|max:5000',
         ];
     }
 
     public function messages() {
         return [
-            'UserName.unique' => 'The username has already been taken'
+            'Title.required' => 'The title field is required.',
+            'Title.unique' => 'The title has already been taken.',
+            'Description.required' => 'The description field is required.',
+            'Description.max' => 'The description may not be greater than 255 characters.',
         ];
     }
 }
