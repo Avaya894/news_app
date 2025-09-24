@@ -25,6 +25,7 @@ Route::prefix('/auth')->group(function () {
 
 Route::prefix('/news')->group(function () {
     Route::get('/', [NewsController::class, 'index'])->name('news.index');
+    Route::get('/show/{newsuuid}', [NewsController::class, 'show'])->name('news.show');
     Route::get('/create', [NewsController::class, 'create'])->name('news.create');
     Route::post('/store', [NewsController::class, 'store'])->name('news.store');
     Route::get('/edit/{newsuuid}', [NewsController::class, 'edit'])->name('news.edit');
@@ -37,6 +38,7 @@ Route::prefix('/comment')->group(function () {
 
 Route::prefix('/category')->group(function () {
     Route::get('/', [CategoryController::class, 'index'])->name('category.index');
+    Route::get('/show/{categoryuuid}', [CategoryController::class, 'show'])->name('category.show');
     Route::get('/create', [CategoryController::class, 'create'])->name('category.create');
     Route::post('/store', [CategoryController::class, 'store'])->name('category.store');
     Route::get('/edit/{categoryuuid}', [CategoryController::class, 'edit'])->name('category.edit');

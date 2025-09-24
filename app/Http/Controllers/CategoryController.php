@@ -18,6 +18,15 @@ class CategoryController extends Controller
         // Returns view('categories.index) with $categories list
         return view('categories.index', compact('categories'));
     }
+    // Show() -> Shows the given Category
+    public function show(Request $request, $categoryuuid){
+
+        // Gets the given category
+        $category = Category::where('CategoryUUID', $categoryuuid)->first();
+
+        // Returns view('categories.show) with $category
+        return view('categories.show', ['category' => $category]);
+    }
 
     // Shows the form to create Category
     public function create(Request $request){

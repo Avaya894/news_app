@@ -27,6 +27,16 @@ class NewsController extends Controller
         return view('news.index', compact('news'));
     }
 
+    // Show() -> Shows the given news
+    public function show(Request $request, $newsuuid)
+    {
+        // Get all available news items
+        $newsItem = News::with('users')->where('NewsUUID', $newsuuid)->first();
+
+        // Return the view('news.index') with the news data
+        return view('news.show', ['newsItem' => $newsItem]);
+    }
+
     // Create() -> Shows the form to create news item
     public function create()
     {

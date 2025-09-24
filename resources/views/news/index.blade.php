@@ -21,8 +21,10 @@
                                 <div class="news-header">
                                     <h2 class="news-title">{{ $newsItem->Title }}</h2>
                                     <div class="news-actions">
+                                        <a href={{ route('news.show', ['newsuuid' => $newsItem->NewsUUID]) }}
+                                            class="btn btn-secondary"> View </a>
                                         <a href={{ route('news.edit', ['newsuuid' => $newsItem->NewsUUID]) }}
-                                            class="btn btn-secondary"> Edit News </a>
+                                            class="btn btn-secondary"> Edit </a>
                                     </div>
                                 </div>
                                 <p class="news-description">{{ $newsItem->Description }}</p>
