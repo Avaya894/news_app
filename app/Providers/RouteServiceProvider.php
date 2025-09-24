@@ -19,9 +19,14 @@ class RouteServiceProvider extends ServiceProvider
             return \App\Models\News::where('NewsUUID', $value)->firstOrFail();
         });
 
-         // Bind `news` parameter to UUID instead of id
+         // Bind `category` parameter to UUID instead of id
         \Illuminate\Support\Facades\Route::bind('categories', function ($value) {
             return \App\Models\Category::where('CategoryUUID', $value)->firstOrFail();
+        });
+
+        // Bind `comment` parameter to UUID instead of id
+        \Illuminate\Support\Facades\Route::bind('comments', function ($value) {
+            return \App\Models\Comment::where('CommentUUID', $value)->firstOrFail();
         });
     }
 }

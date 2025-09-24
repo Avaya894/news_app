@@ -40,58 +40,42 @@ class CommentController extends Controller
 
         // Redirect to news index with success message
         return redirect()->route('news.index')->with('success', 'Comments created successfully!');
+
     }
 
 
     // Show() -> Show the comment with given CommentUUID
-    public function show(Request $request, $commentuuid)
+    public function show(Comment $comment)
     {
-        // Get the comment for the given CommentUUID
-        $comment = Comment::with('users')->where('CommentUUID', $commentuuid)->first();
-
         // Return the view('comments.show)
         return view('comments.show', compact('comment'));
     }
 
     // Edit() -> Show the form to edit Comment
-    public function edit(Request $request, $commentuuid)
+    public function edit(Comment $comment)
     {
-        // Get the comment for the given CommentUUID
-        $comment = Comment::with('users')->where('CommentUUID', $commentuuid)->first();
-
         // Shows the edit form
         return view('comments.edit', compact('comment'));
     }
 
     // Update() -> Updates the comment 
-    public function update(UpdateCommentRequest $request)
+    public function update(UpdateCommentRequest $request, Comment $comment)
     {
         // Validates the request data (NewUUID, Description)
         $validatedRequest = $request->validated();
-
-        // Gets the comment item for the given NewsUUID
-        $comment = Comment::where('NewsUUID', $validatedRequest['NewsUUID'])->first();
 
         // Update the comment item with new data
         $comment->Description = $validatedRequest['Description'];
         $comment->save();
 
         // Redirect to view('news.index')
-        return redirect()->route('news.index')->with('success', 'Comment edited successfully!');
+        return redirect()->route('comments.index')->with('success', 'Comment edited successfully!');
     }
 
     // Delete() -> Soft deletes a Comment
-    public function destroy(DestroyCommentRequest $request)
+    public function destroy(Comment $comment)
     {
-        // Validates the request data (CommentUUID)
-        $validatedRequest = $request->validated();
-
-        // Debug
-        // dd($validatedRequest);
-        // Get the comment for the given CommentUUID
-        $comment = Comment::where('CommentUUID', $validatedRequest['CommentUUID'])->first();
-
-        // Soft delete the comment
+         // Soft delete the comment
         $comment->delete();
 
         // Redirect to view('news.index')

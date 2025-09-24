@@ -10,7 +10,7 @@
                 <div class="form-container">
                     <div class="comments-section">
                         <h3>Comments</h3>
-                        <form class="add-comment-form" action="{{ route('comment.update') }}" method="POST">
+                        <form class="add-comment-form" action="{{ route('comment.update', $comment) }}" method="POST">
                             @csrf
                             @method('PUT')
                             <h4>Edit a Comment</h4>

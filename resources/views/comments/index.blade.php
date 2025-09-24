@@ -28,11 +28,11 @@
                                         <p class="comment-text">{{ $comment->Description }}</p>
                                     </div>
                                     <div class="comment-actions">
-                                        <a href={{ route('comment.show', ['commentuuid' => $comment->CommentUUID]) }}
+                                        <a href={{ route('comment.show', ['comment' => $comment->CommentUUID]) }}
                                             class="btn btn-secondary m-4"> View </a>
-                                        <a href={{ route('comment.edit', ['commentuuid' => $comment->CommentUUID]) }}
+                                        <a href={{ route('comment.edit', ['comment' => $comment->CommentUUID]) }}
                                             class="btn btn-secondary m-4"> Edit </a>
-                                        <form method="POST" action={{ route('comment.destroy') }} class="m-4">
+                                        <form method="POST" action={{ route('comment.destroy', $comment) }} class="m-4">
                                             @csrf
                                             @method('DELETE')
                                             <input type="hidden" value="{{  $comment->CommentUUID }}" name="CommentUUID">
