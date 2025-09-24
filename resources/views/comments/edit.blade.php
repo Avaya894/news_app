@@ -2,37 +2,27 @@
     @auth
         <div class="container">
             <header>
-                <h1>Category Form</h1>
-                <a href="{{ route('news.index') }}" class="btn btn-secondary">Back to News</a>
+                <h1>Comment Form</h1>
+                <a href="{{ route('comment.index') }}" class="btn btn-secondary">Back to Comments</a>
             </header>
 
             <main class="form-page">
                 <div class="form-container">
-                    <h2>Edit Category</h2>
-                    <form class="news-form" action=" {{ route('category.update', $category->CategoryUUID) }}" method="POST">
-                        @csrf
-                        @error('Category')
-                            <div>{{ $message }}</div>
-                        @enderror
-                        <div class="form-group">
-                            <label for="category">Category <span class="required">*</span></label>
-                            <input type="text" id="category" name="Category" placeholder="Enter Category" value="{{ $category->Category }}" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="category-tag">Tag</label>
-                            <textarea id="category-tag" name="Tags" rows="8" placeholder="{{ $category->Tags }}"></textarea>
-                        </div>
-                        @error('Tags')
-                            <div>{{ $message }}</div>
-                        @enderror
-
-                        <div class="form-actions">
-                            <button type="submit" class="btn btn-primary">Edit Category</button>
-                            <a href="{{ route('category.index') }}"><button type="button"
-                                    class="btn btn-danger">Cancel</button></a>
-                        </div>
-                    </form>
+                    <div class="comments-section">
+                        <h3>Comments</h3>
+                        <form class="add-comment-form" action="{{ route('comment.update') }}" method="POST">
+                            @csrf
+                            @method('PUT')
+                            <h4>Edit a Comment</h4>
+                            <input type="hidden" name="NewsUUID" value="{{ $comment->NewsUUID }}">
+                            <div class="form-group">
+                                <textarea placeholder="Your Comment" name="Description" required>
+                                    {{ $comment->Description ?? ''}}
+                                </textarea>
+                            </div>
+                            <button type="submit" class="btn btn-secondary">Submit Comment</button>
+                        </form>
+                    </div>
                 </div>
             </main>
         </div>

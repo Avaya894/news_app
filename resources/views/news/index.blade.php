@@ -35,7 +35,7 @@
                             </div>
 
                             <div class="comments-section">
-                                <h3>Comments (3)</h3>
+                                <h3>Comments</h3>
                                 <div class="comments-list">
                                     @foreach ($newsItem->comments as $comment)
                                         <div class="comment">

@@ -33,7 +33,12 @@ Route::prefix('/news')->group(function () {
 })->middleware('auth');
 
 Route::prefix('/comment')->group(function () {
+    Route::get('/', [CommentController::class, 'index'])->name('comment.index');
     Route::post('/store', [CommentController::class, 'store'])->name('comment.store');
+    Route::get('/show/{commentuuid}', [CommentController::class, 'show'])->name('comment.show');
+    Route::get('/edit/{commentuuid}', [CommentController::class, 'edit'])->name('comment.edit');
+    Route::put('/update}', [CommentController::class, 'update'])->name('comment.update');
+    Route::delete('/delete}', [CommentController::class, 'destroy'])->name('comment.destroy');
 });
 
 Route::prefix('/category')->group(function () {

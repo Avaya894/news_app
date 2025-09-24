@@ -26,7 +26,6 @@ class DestroyCommentRequest extends FormRequest
             'CommentUUID' => [
                 'required',
                 'string',
-                
             ]
         ];
     }

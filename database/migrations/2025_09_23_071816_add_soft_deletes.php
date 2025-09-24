@@ -14,6 +14,11 @@ return new class extends Migration {
         Schema::table('categories', function (Blueprint $table) {
             $table->softDeletes();
         });
+
+         // Adds Comment::deleted_at col for soft-delete operation
+        Schema::table('comments', function (Blueprint $table) {
+            $table->softDeletes();
+        });
     }
 
     /**
@@ -23,6 +28,11 @@ return new class extends Migration {
     {
        // Remove Category::deleted_at col for soft-delete operation
         Schema::table('categories', function (Blueprint $table) {
+            $table->dropSoftDeletes();
+        });
+
+        // Remove Category::deleted_at col for soft-delete operation
+        Schema::table('comments', function (Blueprint $table) {
             $table->dropSoftDeletes();
         });
     }

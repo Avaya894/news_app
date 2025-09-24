@@ -16,7 +16,7 @@ class CommentController extends Controller
     public function index()
     {
         $comments = Comment::with('users')->get();
-        return view('comment.index', compact('comments'));
+        return view('comments.index', compact('comments'));
     }
 
     // Store() -> Creates a new comment for a news item
@@ -42,26 +42,29 @@ class CommentController extends Controller
         return redirect()->route('news.index')->with('success', 'Comments created successfully!');
     }
 
-    public function show(FetchCommentRequest $request, $commentuuid)
+
+    // Show() -> Show the comment with given CommentUUID
+    public function show(Request $request, $commentuuid)
     {
-        // Validates the request data (CommentUUID)
-        $validatedRequest = $request->validated();
-
         // Get the comment for the given CommentUUID
-        $comment = Comment::where('CommentUUID', $validatedRequest['CommentUUID'])->first();
+        $comment = Comment::with('users')->where('CommentUUID', $commentuuid)->first();
 
+        // Return the view('comments.show)
         return view('comments.show', compact('comment'));
     }
 
     // Edit() -> Show the form to edit Comment
-    public function edit(Request $request, )
+    public function edit(Request $request, $commentuuid)
     {
+        // Get the comment for the given CommentUUID
+        $comment = Comment::with('users')->where('CommentUUID', $commentuuid)->first();
+
         // Shows the edit form
-        return view('comments.edit');
+        return view('comments.edit', compact('comment'));
     }
 
     // Update() -> Updates the comment 
-    public function update(UpdateCommentRequest $request, $commentuuid)
+    public function update(UpdateCommentRequest $request)
     {
         // Validates the request data (NewUUID, Description)
         $validatedRequest = $request->validated();
@@ -83,6 +86,8 @@ class CommentController extends Controller
         // Validates the request data (CommentUUID)
         $validatedRequest = $request->validated();
 
+        // Debug
+        // dd($validatedRequest);
         // Get the comment for the given CommentUUID
         $comment = Comment::where('CommentUUID', $validatedRequest['CommentUUID'])->first();
 
@@ -90,6 +95,6 @@ class CommentController extends Controller
         $comment->delete();
 
         // Redirect to view('news.index')
-        return redirect()->route('news.index')->with('success', 'Comment deleted successfully!');
+        return redirect()->route('comment.index')->with('success', 'Comment deleted successfully!');
     }
 }
