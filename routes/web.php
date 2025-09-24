@@ -23,15 +23,17 @@ Route::prefix('/auth')->group(function () {
     Route::post('/logout', [LogoutController::class, 'logout'])->name('logout')->middleware('auth');
 });
 
-Route::prefix('/news')->group(function () {
-    Route::get('/', [NewsController::class, 'index'])->name('news.index');
-    Route::get('/show/{newsuuid}', [NewsController::class, 'show'])->name('news.show');
-    Route::get('/create', [NewsController::class, 'create'])->name('news.create');
-    Route::post('/store', [NewsController::class, 'store'])->name('news.store');
-    Route::get('/edit/{newsuuid}', [NewsController::class, 'edit'])->name('news.edit');
-    Route::put('/update/{newsuuid}', [NewsController::class, 'update'])->name('news.update.save');
-    Route::delete('/delete}', [NewsController::class, 'destroy'])->name('news.destroy');
-})->middleware('auth');
+// Route::prefix('/news')->group(function () {
+//     Route::get('/', [NewsController::class, 'index'])->name('news.index');
+//     Route::get('/show/{newsuuid}', [NewsController::class, 'show'])->name('news.show');
+//     Route::get('/create', [NewsController::class, 'create'])->name('news.create');
+//     Route::post('/store', [NewsController::class, 'store'])->name('news.store');
+//     Route::get('/edit/{newsuuid}', [NewsController::class, 'edit'])->name('news.edit');
+//     Route::put('/update/{newsuuid}', [NewsController::class, 'update'])->name('news.update.save');
+//     Route::delete('/delete}', [NewsController::class, 'destroy'])->name('news.destroy');
+// })->middleware('auth');
+
+Route::resource('news', NewsController::class)->middleware('auth');
 
 Route::prefix('/comment')->group(function () {
     Route::get('/', [CommentController::class, 'index'])->name('comment.index');

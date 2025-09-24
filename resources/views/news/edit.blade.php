@@ -9,7 +9,7 @@
             <main class="form-page">
                 <div class="form-container">
                     <h2>Edit News Article</h2>
-                    <form class="news-form" action=" {{ route('news.update.save', $news->NewsUUID) }}" method="POST">
+                    <form class="news-form" action=" {{ route('news.update', $news->NewsUUID) }}" method="POST">
                         @csrf
                         @method('PUT')
                         @error('Title')

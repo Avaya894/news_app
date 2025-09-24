@@ -18,23 +18,23 @@
                         <article class="news-card">
                             <div class="news-content">
                                 <div class="news-header">
-                                    <h2 class="news-title">{{ $newsItem->Title }}</h2>
+                                    <h2 class="news-title">{{ $news->Title }}</h2>
                                     <div class="news-actions">
-                                        <a href={{ route('news.edit', ['newsuuid' => $newsItem->NewsUUID]) }}
+                                        <a href={{ route('news.edit', $news->NewsUUID) }}
                                             class="btn btn-secondary"> Edit News </a>
                                     </div>
                                 </div>
-                                <p class="news-description">{{ $newsItem->Description }}</p>
+                                <p class="news-description">{{ $news->Description }}</p>
                                 <div class="news-meta">
-                                    <span class="author">By {{ $newsItem->users->UserName }}</span>
-                                    <span class="date">{{ $newsItem->InsertDate->format('d M, Y') }}</span>
+                                    <span class="author">By {{ $news->users->UserName }}</span>
+                                    <span class="date">{{ $news->InsertDate->format('d M, Y') }}</span>
                                 </div>
                             </div>
 
                             <div class="comments-section">
                                 <h3>Comments (3)</h3>
                                 <div class="comments-list">
-                                    @foreach ($newsItem->comments as $comment)
+                                    @foreach ($news->comments as $comment)
                                         <div class="comment">
                                             <div class="comment-meta">
                                                 <span class="comment-author">{{$comment->users->UserName}}</span>
@@ -49,7 +49,7 @@
                                 <form class="add-comment-form" action="{{ route('comment.store') }}" method="POST">
                                     <h4>Add a Comment</h4>
                                     @csrf
-                                    <input type="hidden" name="NewsUUID" value="{{ $newsItem->NewsUUID }}">
+                                    <input type="hidden" name="NewsUUID" value="{{ $news->NewsUUID }}">
                                     <div class="form-group">
                                         <input type="text" placeholder="Your Name" name="UserName" required>
                                     </div>
