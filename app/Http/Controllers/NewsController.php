@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\DestroyNewsRequest;
 use App\Http\Requests\StoreNewsRequest;
 use App\Http\Requests\UpdateNewsRequest;
 use App\Models\News;
@@ -94,5 +95,20 @@ class NewsController extends Controller
 
         // Redirect to view('news.index')
         return redirect()->route('news.index')->with('success', 'News edited successfully!');
+    }
+
+    public function destroy(DestroyNewsRequest $request)
+    {
+        // Validates the request data (NewsUUID)
+        $validatedRequest = $request->validated();
+        
+        // Get the news for the given NewsUUID
+        $news = News::where('NewsUUID', $validatedRequest['NewsUUID'])->first();
+
+        // Soft delete the news
+        $news->delete();
+
+        // Redirect to view('news.index')
+        return redirect()->route('news.index')->with('success', 'News deleted successfully!');
     }
 }

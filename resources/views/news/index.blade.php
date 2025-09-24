@@ -22,9 +22,15 @@
                                     <h2 class="news-title">{{ $newsItem->Title }}</h2>
                                     <div class="news-actions">
                                         <a href={{ route('news.show', ['newsuuid' => $newsItem->NewsUUID]) }}
-                                            class="btn btn-secondary"> View </a>
+                                            class="btn btn-secondary m-4"> View </a>
                                         <a href={{ route('news.edit', ['newsuuid' => $newsItem->NewsUUID]) }}
-                                            class="btn btn-secondary"> Edit </a>
+                                            class="btn btn-secondary m-4"> Edit </a>
+                                        <form method="POST" action={{ route('news.destroy') }} class="m-4">
+                                            @csrf
+                                            @method('DELETE')
+                                            <input type="hidden" value="{{ $newsItem->NewsUUID }}" name="NewsUUID">
+                                            <button type="submit" class="btn btn-secondary">Delete</button>
+                                        </form>
                                     </div>
                                 </div>
                                 <p class="news-description">{{ $newsItem->Description }}</p>

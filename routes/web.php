@@ -30,6 +30,7 @@ Route::prefix('/news')->group(function () {
     Route::post('/store', [NewsController::class, 'store'])->name('news.store');
     Route::get('/edit/{newsuuid}', [NewsController::class, 'edit'])->name('news.edit');
     Route::put('/update/{newsuuid}', [NewsController::class, 'update'])->name('news.update.save');
+    Route::delete('/delete}', [NewsController::class, 'destroy'])->name('news.destroy');
 })->middleware('auth');
 
 Route::prefix('/comment')->group(function () {

@@ -27,7 +27,7 @@
                                         </div>
                                         <p class="comment-text">{{ $comment->Description }}</p>
                                     </div>
-                                    <div class="news-actions">
+                                    <div class="comment-actions">
                                         <a href={{ route('comment.show', ['commentuuid' => $comment->CommentUUID]) }}
                                             class="btn btn-secondary m-4"> View </a>
                                         <a href={{ route('comment.edit', ['commentuuid' => $comment->CommentUUID]) }}
@@ -42,6 +42,7 @@
                                 </div>
                             @endforeach
                         </div>
+                    </div>
                 </article>
             </main>
         </div>
