@@ -34,6 +34,7 @@ Route::prefix('/auth')->group(function () {
 // })->middleware('auth');
 
 Route::resource('news', NewsController::class)->middleware('auth');
+Route::resource('category', CategoryController::class)->middleware('auth');
 
 Route::prefix('/comment')->group(function () {
     Route::get('/', [CommentController::class, 'index'])->name('comment.index');
@@ -44,12 +45,12 @@ Route::prefix('/comment')->group(function () {
     Route::delete('/delete}', [CommentController::class, 'destroy'])->name('comment.destroy');
 });
 
-Route::prefix('/category')->group(function () {
-    Route::get('/', [CategoryController::class, 'index'])->name('category.index');
-    Route::get('/show/{categoryuuid}', [CategoryController::class, 'show'])->name('category.show');
-    Route::get('/create', [CategoryController::class, 'create'])->name('category.create');
-    Route::post('/store', [CategoryController::class, 'store'])->name('category.store');
-    Route::get('/edit/{categoryuuid}', [CategoryController::class, 'edit'])->name('category.edit');
-    Route::post('/update/{categoryuuid}', [CategoryController::class, 'update'])->name('category.update');
-    Route::delete('/delete', [CategoryController::class, 'destroy'])->name('category.destroy');
-})->middleware('auth');
+// Route::prefix('/category')->group(function () {
+//     Route::get('/', [CategoryController::class, 'index'])->name('category.index');
+//     Route::get('/show/{categoryuuid}', [CategoryController::class, 'show'])->name('category.show');
+//     Route::get('/create', [CategoryController::class, 'create'])->name('category.create');
+//     Route::post('/store', [CategoryController::class, 'store'])->name('category.store');
+//     Route::get('/edit/{categoryuuid}', [CategoryController::class, 'edit'])->name('category.edit');
+//     Route::post('/update/{categoryuuid}', [CategoryController::class, 'update'])->name('category.update');
+//     Route::delete('/delete', [CategoryController::class, 'destroy'])->name('category.destroy');
+// })->middleware('auth');

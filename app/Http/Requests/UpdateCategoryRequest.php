@@ -26,7 +26,7 @@ class UpdateCategoryRequest extends FormRequest
             'Category' => [
                 'required',
                 'string',
-                Rule::unique('categories', 'Category')->ignore($this->route('categoryuuid'), 'CategoryUUID')
+                Rule::unique('categories', 'Category')->ignore($this->route('category'), 'CategoryUUID')
             ],
             'Tags' => 'nullable|string|max:255|unique:categories,Tags'
         ];

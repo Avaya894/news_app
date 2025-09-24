@@ -10,40 +10,39 @@ use Illuminate\Http\Request;
 
 class CategoryController extends Controller
 {
-    public function index(){
-
+    public function index()
+    {
         // Gets all available categories
         $categories = Category::all();
 
         // Returns view('categories.index) with $categories list
         return view('categories.index', compact('categories'));
     }
+
     // Show() -> Shows the given Category
-    public function show(Request $request, $categoryuuid){
-
-        // Gets the given category
-        $category = Category::where('CategoryUUID', $categoryuuid)->first();
-
+    public function show(Category $category)
+    {
         // Returns view('categories.show) with $category
-        return view('categories.show', ['category' => $category]);
+        return view('categories.show', compact('category'));
     }
 
     // Shows the form to create Category
-    public function create(Request $request){
+    public function create(Request $request)
+    {
         // Shows the create Category form
         return view('categories.create');
     }
 
     // Store() -> Creates new Category
-    public function store(StoreCategoryRequest $request){
+    public function store(StoreCategoryRequest $request)
+    {
         // Validates the request data (Category, Tags)
         $validated_data = $request->validated();
-        
+
         // Creates the category in the database
         $category = Category::create([
             'Category' => $validated_data['Category'],
-            'Tags'=> $validated_data['Tags'],
-            'Status' => 'On'
+            'Tags' => $validated_data['Tags']
         ]);
 
         // Redirect to view('news.index')
@@ -51,44 +50,36 @@ class CategoryController extends Controller
     }
 
     // Edit() -> Shows the form edit Category
-    public function edit(Request $request, $categoryuuid){
-        // Get the category for the given CategorUUID
-        $category = Category::where('CategoryUUID', $categoryuuid)->first();
-        
+    public function edit(Category $category)
+    {
         // Shows the edit form
         return view('categories.edit', compact('category'));
     }
 
     // Update() -> Updates the Category 
-    public function update(UpdateCategoryRequest $request, $categoryuuid){
+    public function update(UpdateCategoryRequest $request, Category $categories)
+    {
         // Validates the request data (Category, Tags)
         $validatedRequest = $request->validated();
-        
-        // Get the category for the given CategorUUID
-        $category = Category::where('CategoryUUID', $categoryuuid)->first();
 
         // dd($category);
         // Update the category with new data
-        $category->Category = $validatedRequest['Category'];
-        $category->Tags = $validatedRequest['Tags'];
-        $category->save();
+        $categories->Category = $validatedRequest['Category'];
+        $categories->Tags = $validatedRequest['Tags'];
+        $categories->save();
 
         // Redirect to view('category.index')
         return redirect()->route('category.index')->with('success', 'Category edited successfully!');
+
     }
 
     // Delete() -> Soft deletes a Category
-    public function destroy(DestroyCategoryRequest $request){
-        // Validates the request data (Category, Tags)
-        $validatedRequest = $request->validated();
-        
-        // Get the category for the given CategorUUID
-        $category = Category::where('CategoryUUID', $validatedRequest['CategoryUUID'])->first();
-
+    public function destroy(Category $category)
+    {
         // Soft delete the category
         $category->delete();
 
         // Redirect to view('category.index')
-        return redirect()->route('category.index')->with('success', 'Category edited successfully!');
+        return redirect()->route('category.index')->with('success', 'Category deleted successfully!');
     }
 }

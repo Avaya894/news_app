@@ -11,6 +11,7 @@
                     <h2>Edit Category</h2>
                     <form class="news-form" action=" {{ route('category.update', $category->CategoryUUID) }}" method="POST">
                         @csrf
+                        @method('PUT')
                         @error('Category')
                             <div>{{ $message }}</div>
                         @enderror

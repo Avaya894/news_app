@@ -16,7 +16,7 @@ class NewsController extends Controller
     public function index()
     {
         $news = News::with('users')->get();
-
+        
         // Return the view('news.index') with the news data
         return view('news.index', compact('news'));
     }
@@ -64,7 +64,7 @@ class NewsController extends Controller
     // Update() -> Updates the news item in the database
     public function update(UpdateNewsRequest $request, News $news)
     {
-         // Validates the request data (Title, Description)
+        // Validates the request data (Title, Description)
         $validatedRequest = $request->validated();
 
         // Update the news item with new data
