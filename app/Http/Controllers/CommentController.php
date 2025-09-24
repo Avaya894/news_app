@@ -26,7 +26,7 @@ class CommentController extends Controller
         $validatedRequest = $request->validated();
 
         // Gets the UserUUID for the given 'UserName' (currently hardcoded to 'admin')
-        $user = User::where('UserName', 'admin')->first();
+        $user = User::where('UserName', $validatedRequest['UserName'])->first();
 
         // Create the comment in the database
         $comments = Comment::create(

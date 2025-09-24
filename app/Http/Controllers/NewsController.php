@@ -50,8 +50,10 @@ class NewsController extends Controller
         // Validates the request data (Title, Description)
         $validatedRequest = $request->validated();
 
-        // Gets the UserUUID for the given 'UserName' (currently hardcoded to 'admin')
-        $user = User::where('UserName', 'admin')->first();
+        $currentUser = Auth::user()->UserUUID;
+
+        // // Gets the UserUUID for the given 'UserName' (currently hardcoded to 'admin')
+        // $user = User::where('UserUUID', $currentUser)->first();
 
         // Create the news item in the database
         $news = News::create(
@@ -59,7 +61,7 @@ class NewsController extends Controller
                 'Title' => $validatedRequest['Title'],
                 'Description' => $validatedRequest['Description'],
                 'Status' => 'On',
-                'UserUUID' => $user->UserUUID,
+                'UserUUID' => $currentUser,
                 'Publish' => $validatedRequest['Publish']
             ]
         );
@@ -101,7 +103,7 @@ class NewsController extends Controller
     {
         // Validates the request data (NewsUUID)
         $validatedRequest = $request->validated();
-        
+
         // Get the news for the given NewsUUID
         $news = News::where('NewsUUID', $validatedRequest['NewsUUID'])->first();
 

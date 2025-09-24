@@ -11,7 +11,11 @@ class UserController extends Controller
 {
     // Index() -> Lists all the users
     public function index(){
-        return view('auth.index');
+        // Get all the available users
+        $users = User::all();
+
+        // Return view('auth.index')
+        return view('auth.index', compact('users'));
     }
 
     // Store() -> Creates a new user 

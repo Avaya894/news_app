@@ -30,7 +30,7 @@ class StoreCommentRequest extends FormRequest
             'Description' => [
                 'required',
                 'string',
-                'max:255'
+                'max:5000'
             ]
         ];
     }
@@ -38,6 +38,7 @@ class StoreCommentRequest extends FormRequest
     public function messages()
     {
         return [
+            'UserName.exists' => "The username doesn't exists",
             'Description.required' => 'The description field is required.',
             'Description.max' => 'The description may not be greater than 255 characters.',
         ];
