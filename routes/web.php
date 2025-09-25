@@ -3,7 +3,7 @@
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Auth\RegisterController;
-use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\categoryController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\NewsController;
 use App\Http\Controllers\UserController;
@@ -29,15 +29,15 @@ Route::patch('/news/{news}/status', [NewsController::class, 'updatePublishstatus
 ->name('news.updatePublishstatus')
 ->middleware('auth');
 
-Route::resource('category', CategoryController::class)->middleware('auth');
+Route::resource('category', categoryController::class)->middleware('auth');
 
 Route::resource('comment', CommentController::class)->middleware('auth');
 
 // Route::prefix('/comment')->group(function () {
 //     Route::get('/', [CommentController::class, 'index'])->name('comment.index');
 //     Route::post('/store', [CommentController::class, 'store'])->name('comment.store');
-//     Route::get('/show/{commentuuid}', [CommentController::class, 'show'])->name('comment.show');
-//     Route::get('/edit/{commentuuid}', [CommentController::class, 'edit'])->name('comment.edit');
+//     Route::get('/show/{comment_id}', [CommentController::class, 'show'])->name('comment.show');
+//     Route::get('/edit/{comment_id}', [CommentController::class, 'edit'])->name('comment.edit');
 //     Route::put('/update}', [CommentController::class, 'update'])->name('comment.update');
 //     Route::delete('/delete}', [CommentController::class, 'destroy'])->name('comment.destroy');
 // });

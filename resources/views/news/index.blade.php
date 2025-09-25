@@ -37,11 +37,11 @@
                         <table class="table">
                             <thead>
                                 <tr>
-                                    <th>title</th>
-                                    <th>description</th>
+                                    <th>Title</th>
+                                    <th>Description</th>
                                     <th>Date</th>
-                                    <th>publish status</th>
-                                    <th>status (Toggle)</th>
+                                    <th>Publish status</th>
+                                    <th>Status (Toggle)</th>
                                     <th>Action</th>
                                 </tr>
                             </thead>
@@ -95,7 +95,7 @@
                         <button type="submit" class="btn btn-secondary">Logout</button>
                     </form>
                     <a href="{{ route('news.create') }}" class="btn btn-primary">Add News</a>
-                    <a href="{{ route('category.index') }}" class="btn btn-primary">View Category</a>
+                    <a href="{{ route('category.index') }}" class="btn btn-primary">View category</a>
                 </header>
 
                 <main>

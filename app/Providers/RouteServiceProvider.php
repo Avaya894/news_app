@@ -21,12 +21,12 @@ class RouteServiceProvider extends ServiceProvider
 
          // Bind `category` parameter to UUID instead of id
         \Illuminate\Support\Facades\Route::bind('categories', function ($value) {
-            return \App\Models\Category::where('CategoryUUID', $value)->firstOrFail();
+            return \App\Models\category::where('category_id', $value)->firstOrFail();
         });
 
         // Bind `comment` parameter to UUID instead of id
         \Illuminate\Support\Facades\Route::bind('comments', function ($value) {
-            return \App\Models\Comment::where('CommentUUID', $value)->firstOrFail();
+            return \App\Models\Comment::where('comment_id', $value)->firstOrFail();
         });
     }
 }

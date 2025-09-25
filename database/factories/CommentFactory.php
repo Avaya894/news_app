@@ -19,7 +19,7 @@ class CommentFactory extends Factory
     public function definition(): array
     {
         return [
-            'CommentUUID' => Str::uuid(),
+            'comment_id' => Str::uuid(),
             'news_id' => News::factory(),       
             'user_id' => User::factory(),
             'description' => $this->faker->sentence(12),

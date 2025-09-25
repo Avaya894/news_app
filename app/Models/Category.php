@@ -6,20 +6,20 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Str;
 
-class Category extends Model
+class category extends Model
 {
     use SoftDeletes;
     public $incrementing = false;
-    protected $primaryKey = 'CategoryUUID';
+    protected $primaryKey = 'category_id';
     protected $keyType = 'string';
     public $timestamps = true;
     const CREATED_AT = 'created_at';
     const UPDATED_AT = 'modified_at';
 
     protected $fillable = [
-        'CategoryUUID',
-        'Category',
-        'Tags',
+        'category_id',
+        'category',
+        'tags',
         'status',
         'news_id',
         'InsertPersonId',
@@ -27,8 +27,8 @@ class Category extends Model
     ];
 
     protected $casts = [
-        'Category' => 'string',
-        'Tags' => 'string'
+        'category' => 'string',
+        'tags' => 'string'
     ];
 
     public function news(){
@@ -41,7 +41,7 @@ class Category extends Model
 
         // Run before a model is created
         static::creating(function ($model) {
-            $model->CategoryUUID = Str::uuid();
+            $model->category_id = Str::uuid();
         });
     }
 }

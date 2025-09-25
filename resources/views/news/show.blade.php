@@ -9,7 +9,7 @@
                     <button type="submit" class="btn btn-secondary">Logout</button>
                 </form>
                 <a href="{{ route('news.create') }}" class="btn btn-primary">Add News</a>
-                <a href="{{ route('category.index') }}" class="btn btn-primary">View Category</a>
+                <a href="{{ route('category.index') }}" class="btn btn-primary">View category</a>
             </header>
 
             <main>
@@ -50,9 +50,6 @@
                                     <h4>Add a Comment</h4>
                                     @csrf
                                     <input type="hidden" name="news_id" value="{{ $news->news_id }}">
-                                    <div class="form-group">
-                                        <input type="text" placeholder="Your Name" name="username" required>
-                                    </div>
                                     <div class="form-group">
                                         <textarea placeholder="Your Comment" name="description" required></textarea>
                                     </div>

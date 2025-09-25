@@ -35,9 +35,9 @@
                         @enderror
 
                         <div class="form-group">
-                            <label for="published">publish status <span class="required">*</span></label>
+                            <label for="published">Publish status <span class="required">*</span></label>
                             <select name="publish" id="published" class="btn btn-secondary" required>
-                                <option value="Published">publish</option>
+                                <option value="Published">Publish</option>
                                 <option value="Unpublished">Unpublish</option>
                             </select>
                         </div>

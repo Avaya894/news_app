@@ -2,84 +2,84 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\DestroyCategoryRequest;
-use App\Http\Requests\StoreCategoryRequest;
-use App\Http\Requests\UpdateCategoryRequest;
-use App\Models\Category;
+use App\Http\Requests\DestroycategoryRequest;
+use App\Http\Requests\StorecategoryRequest;
+use App\Http\Requests\UpdatecategoryRequest;
+use App\Models\category;
 use Illuminate\Http\Request;
 
-class CategoryController extends Controller
+class categoryController extends Controller
 {
     public function index()
     {
         // Gets all available categories
-        $categories = Category::all();
+        $categories = category::all();
 
         // Returns view('categories.index) with $categories list
         return view('categories.index', compact('categories'));
     }
 
-    // Show() -> Shows the given Category
-    public function show(Category $category)
+    // Show() -> Shows the given category
+    public function show(category $category)
     {
         // Returns view('categories.show) with $category
         return view('categories.show', compact('category'));
     }
 
-    // Shows the form to create Category
+    // Shows the form to create category
     public function create(Request $request)
     {
-        // Shows the create Category form
+        // Shows the create category form
         return view('categories.create');
     }
 
-    // Store() -> Creates new Category
-    public function store(StoreCategoryRequest $request)
+    // Store() -> Creates new category
+    public function store(StorecategoryRequest $request)
     {
-        // Validates the request data (Category, Tags)
+        // Validates the request data (category, tags)
         $validated_data = $request->validated();
 
         // Creates the category in the database
-        $category = Category::create([
-            'Category' => $validated_data['Category'],
-            'Tags' => $validated_data['Tags']
+        $category = category::create([
+            'category' => $validated_data['category'],
+            'tags' => $validated_data['tags']
         ]);
 
         // Redirect to view('news.index')
-        return redirect()->route('category.index')->with('success', 'Category created successfully!');
+        return redirect()->route('category.index')->with('success', 'category created successfully!');
     }
 
-    // Edit() -> Shows the form edit Category
-    public function edit(Category $category)
+    // Edit() -> Shows the form edit category
+    public function edit(category $category)
     {
         // Shows the edit form
         return view('categories.edit', compact('category'));
     }
 
-    // Update() -> Updates the Category 
-    public function update(UpdateCategoryRequest $request, Category $categories)
+    // Update() -> Updates the category 
+    public function update(UpdatecategoryRequest $request, category $categories)
     {
-        // Validates the request data (Category, Tags)
+        // Validates the request data (category, tags)
         $validatedRequest = $request->validated();
 
         // dd($category);
         // Update the category with new data
-        $categories->Category = $validatedRequest['Category'];
-        $categories->Tags = $validatedRequest['Tags'];
+        $categories->category = $validatedRequest['category'];
+        $categories->tags = $validatedRequest['tags'];
         $categories->save();
 
         // Redirect to view('category.index')
-        return redirect()->route('category.index')->with('success', 'Category edited successfully!');
+        return redirect()->route('category.index')->with('success', 'category edited successfully!');
 
     }
 
-    // Delete() -> Soft deletes a Category
-    public function destroy(Category $category)
+    // Delete() -> Soft deletes a category
+    public function destroy(category $category)
     {
         // Soft delete the category
         $category->delete();
 
         // Redirect to view('category.index')
-        return redirect()->route('category.index')->with('success', 'Category deleted successfully!');
+        return redirect()->route('category.index')->with('success', 'category deleted successfully!');
     }
 }

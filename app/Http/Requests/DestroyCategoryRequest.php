@@ -5,7 +5,7 @@ namespace App\Http\Requests;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class DestroyCategoryRequest extends FormRequest
+class DestroycategoryRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -23,7 +23,7 @@ class DestroyCategoryRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'CategoryUUID' => [
+            'category_id' => [
                 'required',
                 'string',
                 

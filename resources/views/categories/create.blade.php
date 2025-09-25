@@ -2,33 +2,33 @@
     @auth
         <div class="container">
             <header>
-                <h1>Category Form</h1>
+                <h1>category Form</h1>
                 <a href="{{ route('news.index') }}" class="btn btn-secondary">Back to News</a>
             </header>
 
             <main class="form-page">
                 <div class="form-container">
-                    <h2>Add Category</h2>
+                    <h2>Add category</h2>
                     <form class="news-form" action=" {{ route('category.store') }}" method="POST">
                         @csrf
-                        @error('Category')
+                        @error('category')
                             <div>{{ $message }}</div>
                         @enderror
                         <div class="form-group">
-                            <label for="category">Category <span class="required">*</span></label>
-                            <input type="text" id="category" name="Category" placeholder="Enter Category" required>
+                            <label for="category">category <span class="required">*</span></label>
+                            <input type="text" id="category" name="category" placeholder="Enter category" required>
                         </div>
 
                         <div class="form-group">
                             <label for="category-tag">Tag</label>
-                            <textarea id="category-tag" name="Tags" rows="8" placeholder="Enter tags (optional)"></textarea>
+                            <textarea id="category-tag" name="tags" rows="8" placeholder="Enter tags (optional)"></textarea>
                         </div>
-                        @error('Tags')
+                        @error('tags')
                             <div>{{ $message }}</div>
                         @enderror
 
                         <div class="form-actions">
-                            <button type="submit" class="btn btn-primary">Add Category</button>
+                            <button type="submit" class="btn btn-primary">Add category</button>
                             <a href="{{ route('category.index') }}"><button type="button"
                                     class="btn btn-danger">Cancel</button></a>
                         </div>

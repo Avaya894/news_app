@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('comments', function (Blueprint $table) {
-            $table->uuid('CommentUUID')->primary();
+            $table->uuid('comment_id')->primary();
             $table->text('description');
             $table->enum('status', ['On', 'Off'])->default('On');
             $table->uuid('insert_by')->nullable();

@@ -23,7 +23,7 @@ class DestroyCommentRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'CommentUUID' => [
+            'comment_id' => [
                 'required',
                 'string',
             ]

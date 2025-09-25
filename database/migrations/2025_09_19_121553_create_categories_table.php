@@ -12,9 +12,9 @@ return new class extends Migration {
     {
         // Creates table 'categories'
         Schema::create('categories', function (Blueprint $table) {
-            $table->uuid('CategoryUUID')->primary();
-            $table->string('Category');
-            $table->string('Tags')->nullable();
+            $table->uuid('category_id')->primary();
+            $table->string('category');
+            $table->string('tags')->nullable();
             $table->enum('status', ['On', 'Off'])->default('On');
             $table->uuid('insert_by')->nullable();
             $table->uuid('modified_by')->nullable();
@@ -22,11 +22,11 @@ return new class extends Migration {
             $table->timestamp('modified_at')->useCurrent();
         });
 
-        // Creates new column User::(CategoryUUID) and foreignKey to Category::CategoryUUID
+        // Creates new column User::(category_id) and foreignKey to category::category_id
         Schema::table('news', function (Blueprint $table) {
-            $table->foreignUuid('CategoryUUID')
+            $table->foreignUuid('category_id')
                 ->nullable() // column can be null
-                ->constrained('categories', 'CategoryUUID') // foreign key to categories.CategoryUUID
+                ->constrained('categories', 'category_id') // foreign key to categories.category_id
                 ->nullOnDelete();
         });
     }
@@ -37,11 +37,11 @@ return new class extends Migration {
      */
     public function down(): void
     {
-        // Drops new column User::(CategoryUUID) and foreignKey to Category::CategoryUUID
+        // Drops new column User::(category_id) and foreignKey to category::category_id
         Schema::table('news', function (Blueprint $table) {
             // Drop foreign key first, then column
-            $table->dropForeign(['CategoryUUID']);
-            $table->dropColumn('CategoryUUID');
+            $table->dropForeign(['category_id']);
+            $table->dropColumn('category_id');
         });
 
         // Drops table 'categories'

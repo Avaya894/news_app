@@ -9,7 +9,7 @@
                     <button type="submit" class="btn btn-secondary">Logout</button>
                 </form>
                 <a href="{{ route('news.create') }}" class="btn btn-primary">Add News</a>
-                <a href="{{ route('category.index') }}" class="btn btn-primary">View Category</a>
+                <a href="{{ route('category.index') }}" class="btn btn-primary">View category</a>
             </header>
 
             <main>
@@ -27,7 +27,7 @@
                                         <p class="comment-text">{{ $comment->description }}</p>
                                     </div>
                                     <div class="news-actions">
-                                        <a href={{ route('comment.index', ['commentuuid' => $comment->commentUUID]) }}
+                                        <a href={{ route('comment.index', ['comment_id' => $comment->comment_id]) }}
                                             class="btn btn-secondary"> Edit </a>
                                     </div>
                                 </div>

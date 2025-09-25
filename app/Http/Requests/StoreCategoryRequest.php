@@ -4,7 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class StoreCategoryRequest extends FormRequest
+class StorecategoryRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -22,8 +22,8 @@ class StoreCategoryRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'Category' => 'required|string|unique:categories,Category',
-            'Tags' => 'nullable|string|max:255|unique:categories,Tags'
+            'category' => 'required|string|unique:categories,category',
+            'tags' => 'nullable|string|max:255|unique:categories,tags'
         ];
     }
 }

@@ -26,7 +26,7 @@ class News extends Model
         'InsertPersonId',
         'ModifyPersonId',
         'user_id',
-        'CategoryUUID',
+        'category_id',
         'publish'
     ];
 
@@ -40,7 +40,7 @@ class News extends Model
     }
     
     public function category(){
-        return $this->belongsTo(Category::class, 'CategoryUUID', 'CategoryUUID');
+        return $this->belongsTo(category::class, 'category_id', 'category_id');
     }
 
     public static function boot()

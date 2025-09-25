@@ -46,7 +46,7 @@ class CommentController extends Controller
     }
 
 
-    // Show() -> Show the comment with given CommentUUID
+    // Show() -> Show the comment with given comment_id
     public function show(Comment $comment)
     {
         // Return the view('comments.show)

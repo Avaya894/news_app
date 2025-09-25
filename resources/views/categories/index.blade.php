@@ -2,14 +2,14 @@
     @auth
         <div class="container">
             <header>
-                <h1>Category Dashboard</h1>
+                <h1>category Dashboard</h1>
                 <h3>Welcome! {{ Auth::user()->username  }}</h3>
                 <form method="POST" action={{ route('logout') }}>
                     @csrf
                     <button type="submit" class="btn btn-secondary">Logout</button>
                 </form>
                 <a href="{{ route('news.index') }}" class="btn btn-primary">View News</a>
-                <a href="{{ route('category.create') }}" class="btn btn-primary">Add Category</a>
+                <a href="{{ route('category.create') }}" class="btn btn-primary">Add category</a>
             </header>
 
             <main>
@@ -19,22 +19,22 @@
                         <article class="category-card">
                             <div class="category-content">
                                 <div class="category-header">
-                                    <h2 class="category-title">{{ $category->Category }}</h2>
+                                    <h2 class="category-title">{{ $category->category }}</h2>
                                     <div class="category-actions">
-                                        <a href={{ route('category.show', ['category' => $category->CategoryUUID]) }}
-                                            class="btn btn-secondary m-4"> Show </a>
-                                        <a href={{ route('category.edit', ['category' => $category->CategoryUUID]) }}
+                                        <!-- <a href={{ route('category.show', ['category' => $category->category_id]) }}
+                                            class="btn btn-secondary m-4"> Show </a> -->
+                                        <a href={{ route('category.edit', ['category' => $category->category_id]) }}
                                             class="btn btn-secondary"> Edit </a>
                                         <form method="POST" action={{ route('category.destroy', $category) }} class="m-4">
                                             @csrf
                                             @method('DELETE')
-                                            <input type="hidden" value="{{ $category->CategoryUUID }}" name="CategoryUUID">
+                                            <input type="hidden" value="{{ $category->category_id }}" name="category_id">
                                             <button type="submit" class="btn btn-secondary">Delete</button>
                                         </form>
                                     </div>
 
                                 </div>
-                                <p class="category-description">{{ $category->Tags }}</p>
+                                <p class="category-description">{{ $category->tags }}</p>
                             </div>
                         </article>
                     @endforeach

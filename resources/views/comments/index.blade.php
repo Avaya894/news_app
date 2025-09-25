@@ -9,7 +9,7 @@
                     <button type="submit" class="btn btn-secondary">Logout</button>
                 </form>
                 <a href="{{ route('news.create') }}" class="btn btn-primary">Add News</a>
-                <a href="{{ route('category.index') }}" class="btn btn-primary">View Category</a>
+                <a href="{{ route('category.index') }}" class="btn btn-primary">View category</a>
             </header>
 
             <main>
@@ -28,14 +28,14 @@
                                         <p class="comment-text">{{ $comment->description }}</p>
                                     </div>
                                     <div class="comment-actions">
-                                        <a href={{ route('comment.show', ['comment' => $comment->CommentUUID]) }}
+                                        <a href={{ route('comment.show', ['comment' => $comment->comment_id]) }}
                                             class="btn btn-secondary m-4"> View </a>
-                                        <a href={{ route('comment.edit', ['comment' => $comment->CommentUUID]) }}
+                                        <a href={{ route('comment.edit', ['comment' => $comment->comment_id]) }}
                                             class="btn btn-secondary m-4"> Edit </a>
                                         <form method="POST" action={{ route('comment.destroy', $comment) }} class="m-4">
                                             @csrf
                                             @method('DELETE')
-                                            <input type="hidden" value="{{  $comment->CommentUUID }}" name="CommentUUID">
+                                            <input type="hidden" value="{{  $comment->comment_id }}" name="comment_id">
                                             <button type="submit" class="btn btn-secondary">Delete</button>
                                         </form>
                                     </div>

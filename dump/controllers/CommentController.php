@@ -43,21 +43,21 @@ class CommentController extends Controller
     }
 
 
-    // Show() -> Show the comment with given CommentUUID
-    public function show(Request $request, $commentuuid)
+    // Show() -> Show the comment with given comment_id
+    public function show(Request $request, $comment_id)
     {
-        // Get the comment for the given CommentUUID
-        $comment = Comment::with('users')->where('CommentUUID', $commentuuid)->first();
+        // Get the comment for the given comment_id
+        $comment = Comment::with('users')->where('comment_id', $comment_id)->first();
 
         // Return the view('comments.show)
         return view('comments.show', compact('comment'));
     }
 
     // Edit() -> Show the form to edit Comment
-    public function edit(Request $request, $commentuuid)
+    public function edit(Request $request, $comment_id)
     {
-        // Get the comment for the given CommentUUID
-        $comment = Comment::with('users')->where('CommentUUID', $commentuuid)->first();
+        // Get the comment for the given comment_id
+        $comment = Comment::with('users')->where('comment_id', $comment_id)->first();
 
         // Shows the edit form
         return view('comments.edit', compact('comment'));
@@ -83,13 +83,13 @@ class CommentController extends Controller
     // Delete() -> Soft deletes a Comment
     public function destroy(DestroyCommentRequest $request)
     {
-        // Validates the request data (CommentUUID)
+        // Validates the request data (comment_id)
         $validatedRequest = $request->validated();
 
         // Debug
         // dd($validatedRequest);
-        // Get the comment for the given CommentUUID
-        $comment = Comment::where('CommentUUID', $validatedRequest['CommentUUID'])->first();
+        // Get the comment for the given comment_id
+        $comment = Comment::where('comment_id', $validatedRequest['comment_id'])->first();
 
         // Soft delete the comment
         $comment->delete();

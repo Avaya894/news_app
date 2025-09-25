@@ -12,7 +12,7 @@ class Comment extends Model
     use SoftDeletes;
     use HasFactory;
     public $incrementing = false;
-    protected $primaryKey = 'CommentUUID';
+    protected $primaryKey = 'comment_id';
     protected $keyType = 'string';
 
     public $timestamps = true;
@@ -44,7 +44,7 @@ class Comment extends Model
 
         // Run before a model is created
         static::creating(function ($model) {
-            $model->CommentUUID = Str::uuid();
+            $model->comment_id = Str::uuid();
         });
     }
 }

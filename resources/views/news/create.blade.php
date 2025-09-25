@@ -20,7 +20,7 @@
                         </div>
 
                         <div class="form-group">
-                            <label for="description">description <span class="required">*</span></label>
+                            <label for="description">Description <span class="required">*</span></label>
                             <textarea id="description" name="description" rows="8"
                                 placeholder="Enter detailed news description" required></textarea>
                             <div class="textarea-footer">
@@ -32,9 +32,9 @@
                         @enderror
 
                         <div class="form-group">
-                            <label for="published">publish status <span class="required">*</span></label>
+                            <label for="published">Publish status <span class="required">*</span></label>
                             <select name="publish" id="published" class="btn btn-secondary" required>
-                                <option value="Published">publish</option>
+                                <option value="Published">Publish</option>
                                 <option value="Unpublished">Unpublish</option>
                             </select>
                         </div>
