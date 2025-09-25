@@ -18,16 +18,16 @@ class NewsFactory extends Factory
     public function definition(): array
     {
         return [
-            'NewsUUID' => Str::uuid(),
-            'Title' => $this->faker->sentence(6),          
-            'Description' => $this->faker->paragraph(),  
-            'Status' => 'On',
-            'Publish' => 'Unpublished',
-            'UserUUID' => User::factory(),            
-            'InsertPersonUUID' => null,
-            'ModifyPersonUUID' => null,
-            'InsertDate' => now(),
-            'ModifyDate' => now(),
+            'news_id' => Str::uuid(),
+            'title' => $this->faker->sentence(6),          
+            'description' => $this->faker->paragraph(),  
+            'status' => 'On',
+            'publish' => 'Unpublished',
+            'user_id' => User::factory(),            
+            'insert_by' => null,
+            'modified_by' => null,
+            'created_at' => now(),
+            'modified_at' => now(),
         ];
     }
 }

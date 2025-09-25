@@ -3,7 +3,7 @@
         <div class="container">
             <header>
                 <h1>Category Dashboard</h1>
-                <h3>Welcome! {{ Auth::user()->UserName  }}</h3>
+                <h3>Welcome! {{ Auth::user()->username  }}</h3>
                 <form method="POST" action={{ route('logout') }}>
                     @csrf
                     <button type="submit" class="btn btn-secondary">Logout</button>

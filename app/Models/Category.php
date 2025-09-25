@@ -13,15 +13,15 @@ class Category extends Model
     protected $primaryKey = 'CategoryUUID';
     protected $keyType = 'string';
     public $timestamps = true;
-    const CREATED_AT = 'InsertDate';
-    const UPDATED_AT = 'ModifyDate';
+    const CREATED_AT = 'created_at';
+    const UPDATED_AT = 'modified_at';
 
     protected $fillable = [
         'CategoryUUID',
         'Category',
         'Tags',
-        'Status',
-        'NewsUUID',
+        'status',
+        'news_id',
         'InsertPersonId',
         'ModifyPersonId'
     ];
@@ -32,7 +32,7 @@ class Category extends Model
     ];
 
     public function news(){
-        return $this->hasMany(News::class, 'NewsUUID', 'NewsUUID');
+        return $this->hasMany(News::class, 'news_id', 'news_id');
     }
 
      public static function boot()

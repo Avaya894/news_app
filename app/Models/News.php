@@ -11,32 +11,32 @@ class News extends Model
 {
     use SoftDeletes;
     use HasFactory;
-    protected $primaryKey = 'NewsUUID';
+    protected $primaryKey = 'news_id';
     public $incrementing = false;
-    public $timestamps = true; // no InsertDate/ModifyDate in your schema
+    public $timestamps = true; // no created_at/modified_at in your schema
     protected $keyType = 'string';
 
-    const CREATED_AT = 'InsertDate';
-    const UPDATED_AT = 'ModifyDate';
+    const CREATED_AT = 'created_at';
+    const UPDATED_AT = 'modified_at';
 
     protected $fillable = [
-        'Title',
-        'Description',
-        'Status',
+        'title',
+        'description',
+        'status',
         'InsertPersonId',
         'ModifyPersonId',
-        'UserUUID',
+        'user_id',
         'CategoryUUID',
-        'Publish'
+        'publish'
     ];
 
     public function users()
     {
-        return $this->belongsTo(User::class, 'UserUUID', 'UserUUID');
+        return $this->belongsTo(User::class, 'user_id', 'user_id');
     }
 
     public function comments() {
-        return $this->hasMany(Comment::class, 'NewsUUID', 'NewsUUID');
+        return $this->hasMany(Comment::class, 'news_id', 'news_id');
     }
     
     public function category(){
@@ -49,7 +49,7 @@ class News extends Model
 
         // Run before a model is created
         static::creating(function ($model) {
-            $model->NewsUUID = Str::uuid();
+            $model->news_id = Str::uuid();
         });
     }
 }

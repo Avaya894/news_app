@@ -8,11 +8,11 @@
                 <form class="form-group" action=" {{ route('login.store') }}" method="POST">
                     @csrf
                     <label for="username">Username</label>
-                    <input type="text" id="username" name="UserName" placeholder="Username">
+                    <input type="text" id="username" name="username" placeholder="Username">
 
 
-                    <label for="password">Password</label>
-                    <input type="password" id="password" name="Password" placeholder="Password">
+                    <label for="password">password</label>
+                    <input type="password" id="password" name="password" placeholder="password">
                     <button type="submit" class="btn btn-primary">Submit</button>
                     @if($errors->any())
                         @foreach ($errors->all() as $error)

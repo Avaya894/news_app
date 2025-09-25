@@ -22,12 +22,12 @@ class UserFactory extends Factory
     public function definition(): array
     {
         return [
-            'UserName' => fake()->name(),
-            'Password' => 'password', 
-            'Status' => 'On',
-            'UserUUID' => Str::uuid(),
-            'InsertDate' => now(),
-            'ModifyDate' => now(),
+            'username' => fake()->name(),
+            'password' => 'password', 
+            'status' => 'On',
+            'user_id' => Str::uuid(),
+            'created_at' => now(),
+            'modified_at' => now(),
         ];
     }
 }

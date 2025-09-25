@@ -9,35 +9,35 @@
             <main class="form-page">
                 <div class="form-container">
                     <h2>Edit News Article</h2>
-                    <form class="news-form" action=" {{ route('news.update', $news->NewsUUID) }}" method="POST">
+                    <form class="news-form" action=" {{ route('news.update', $news->news_id) }}" method="POST">
                         @csrf
                         @method('PUT')
-                        @error('Title')
+                        @error('title')
                             <div>{{ $message }}</div>
                         @enderror
                         <div class="form-group">
-                            <label for="title">Title <span class="required">*</span></label>
-                            <input type="text" id="title" name="Title" value="{{ $news->Title }}" required>
+                            <label for="title">title <span class="required">*</span></label>
+                            <input type="text" id="title" name="title" value="{{ $news->title }}" required>
                         </div>
 
                         <div class="form-group">
-                            <label for="description">Description <span class="required">*</span></label>
-                            <textarea id="description" name="Description" rows="8" placeholder="{{ $news->Description }}"
+                            <label for="description">description <span class="required">*</span></label>
+                            <textarea id="description" name="description" rows="8" placeholder="{{ $news->description }}"
                                 required>
-                                {{ $news->Description }}
+                                {{ $news->description }}
                             </textarea>
                             <div class="textarea-footer">
                                 <span class="word-count">0/5000 words</span>
                             </div>
                         </div>
-                        @error('Description')
+                        @error('description')
                             <div>{{ $message }}</div>
                         @enderror
 
                         <div class="form-group">
-                            <label for="published">Publish Status <span class="required">*</span></label>
-                            <select name="Publish" id="published" class="btn btn-secondary" required>
-                                <option value="Published">Publish</option>
+                            <label for="published">publish status <span class="required">*</span></label>
+                            <select name="publish" id="published" class="btn btn-secondary" required>
+                                <option value="Published">publish</option>
                                 <option value="Unpublished">Unpublish</option>
                             </select>
                         </div>

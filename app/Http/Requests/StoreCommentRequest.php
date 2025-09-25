@@ -21,12 +21,12 @@ class StoreCommentRequest extends FormRequest
      * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
      */
 
-    // Validates if POST Request contains (NewsUUID, UserName, Description)
+    // Validates if POST Request contains (news_id, username, description)
     public function rules(): array
     {
         return [
-            'NewsUUID' => 'required|exists:news,NewsUUID',
-            'Description' => [
+            'news_id' => 'required|exists:news,news_id',
+            'description' => [
                 'required',
                 'string',
                 'max:5000'
@@ -37,8 +37,8 @@ class StoreCommentRequest extends FormRequest
     public function messages()
     {
         return [
-            'Description.required' => 'The description field is required.',
-            'Description.max' => 'The description may not be greater than 255 characters.',
+            'description.required' => 'The description field is required.',
+            'description.max' => 'The description may not be greater than 255 characters.',
         ];
     }
 }

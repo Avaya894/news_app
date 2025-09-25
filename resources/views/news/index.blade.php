@@ -13,7 +13,7 @@
                 <header>
                     <h1>News Dashboard</h1>
                     <div class="user-info">
-                        <div class="welcome-message">Welcome, <strong>{{ auth()->user()->UserName }}</strong>!</div>
+                        <div class="welcome-message">Welcome, <strong>{{ auth()->user()->username }}</strong>!</div>
                     </div>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
@@ -37,42 +37,42 @@
                         <table class="table">
                             <thead>
                                 <tr>
-                                    <th>Title</th>
-                                    <th>Description</th>
+                                    <th>title</th>
+                                    <th>description</th>
                                     <th>Date</th>
-                                    <th>Publish Status</th>
-                                    <th>Status (Toggle)</th>
+                                    <th>publish status</th>
+                                    <th>status (Toggle)</th>
                                     <th>Action</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($news as $newsItem)
                                     <tr>
-                                        <td>{{ short($newsItem->Title, 35)  }}</td>
-                                        <td class="desc-cell">{{ short($newsItem->Description, 50) }}...</td>
-                                        <td>{{ $newsItem->InsertDate->format('d M, Y') }}</td>
-                                        <td><span class="status-badge status-published">{{ $newsItem->Publish }}</span></td>
+                                        <td>{{ short($newsItem->title, 35)  }}</td>
+                                        <td class="desc-cell">{{ short($newsItem->description, 50) }}...</td>
+                                        <td>{{ $newsItem->created_at->format('d M, Y') }}</td>
+                                        <td><span class="status-badge status-published">{{ $newsItem->publish }}</span></td>
                                         <td>
-                                            <form class="news-form" action=" {{ route('news.updatePublishStatus', $newsItem) }}"
+                                            <form class="news-form" action=" {{ route('news.updatePublishstatus', $newsItem) }}"
                                                 method="POST">
                                                 @csrf
                                                 @method('PATCH')
                                                 <label class="switch">
-                                                    <input type="checkbox" name="Status" value="On" onChange="this.form.submit()" {{ $newsItem->Status === 'On' ? 'checked' : '' }}>
+                                                    <input type="checkbox" name="status" value="On" onChange="this.form.submit()" {{ $newsItem->status === 'On' ? 'checked' : '' }}>
                                                     <span class="slider"></span>
                                                 </label>
                                             </form>
                                         </td>
                                         <td>
                                             <div class="action-buttons">
-                                                <a href="{{ route('news.show', $newsItem->NewsUUID) }}"
+                                                <a href="{{ route('news.show', $newsItem->news_id) }}"
                                                     class="btn btn-secondary btn-icon btn-view">View</a>
-                                                <a href="{{ route('news.edit', $newsItem->NewsUUID) }}"
+                                                <a href="{{ route('news.edit', $newsItem->news_id) }}"
                                                     class="btn btn-secondary btn-icon btn-edit">Edit</a>
-                                                <form method="POST" action={{ route('news.destroy', $newsItem->NewsUUID) }}>
+                                                <form method="POST" action={{ route('news.destroy', $newsItem->news_id) }}>
                                                     @csrf
                                                     @method('DELETE')
-                                                    <input type="hidden" value="{{ $newsItem->NewsUUID }}" name="NewsUUID">
+                                                    <input type="hidden" value="{{ $newsItem->news_id }}" name="news_id">
                                                     <button type="submit"
                                                         class="btn btn-secondary btn-icon btn-delete">Delete</button>
                                                 </form>
@@ -89,7 +89,7 @@
             <div class="container">
                 <header>
                     <h1>News Dashboard</h1>
-                    <h3>Welcome! {{ Auth::user()->UserName  }}</h3>
+                    <h3>Welcome! {{ Auth::user()->username  }}</h3>
                     <form method="POST" action={{ route('logout') }}>
                         @csrf
                         <button type="submit" class="btn btn-secondary">Logout</button>
@@ -102,30 +102,30 @@
                     <div class="news-container">
                         <!-- News Item 1 -->
                         @foreach ($news as $newsItem)
-                            @if ($newsItem->Publish === 'Published' && $newsItem->Status === 'On')
+                            @if ($newsItem->publish === 'Published' && $newsItem->status === 'On')
 
 
                                 <article class="news-card">
                                     <div class="news-content">
                                         <div class="news-header">
-                                            <h2 class="news-title">{{ $newsItem->Title }}</h2>
+                                            <h2 class="news-title">{{ $newsItem->title }}</h2>
                                             <div class="news-actions">
-                                                <a href={{ route('news.show', $newsItem->NewsUUID) }} class="btn btn-secondary m-4">
+                                                <a href={{ route('news.show', $newsItem->news_id) }} class="btn btn-secondary m-4">
                                                     View </a>
-                                                <a href={{ route('news.edit', $newsItem->NewsUUID) }} class="btn btn-secondary m-4">
+                                                <a href={{ route('news.edit', $newsItem->news_id) }} class="btn btn-secondary m-4">
                                                     Edit </a>
-                                                <form method="POST" action={{ route('news.destroy', $newsItem->NewsUUID) }} class="m-4">
+                                                <form method="POST" action={{ route('news.destroy', $newsItem->news_id) }} class="m-4">
                                                     @csrf
                                                     @method('DELETE')
-                                                    <input type="hidden" value="{{ $newsItem->NewsUUID }}" name="NewsUUID">
+                                                    <input type="hidden" value="{{ $newsItem->news_id }}" name="news_id">
                                                     <button type="submit" class="btn btn-secondary">Delete</button>
                                                 </form>
                                             </div>
                                         </div>
-                                        <p class="news-description">{{ $newsItem->Description }}</p>
+                                        <p class="news-description">{{ $newsItem->description }}</p>
                                         <div class="news-meta">
-                                            <span class="author">By {{ $newsItem->users->UserName }}</span>
-                                            <span class="date">{{ $newsItem->InsertDate->format('d M, Y') }}</span>
+                                            <span class="author">By {{ $newsItem->users->username }}</span>
+                                            <span class="date">{{ $newsItem->created_at->format('d M, Y') }}</span>
                                         </div>
                                     </div>
 
@@ -135,10 +135,10 @@
                                             @foreach ($newsItem->comments as $comment)
                                                 <div class="comment">
                                                     <div class="comment-meta">
-                                                        <span class="comment-author">{{$comment->users->UserName}}</span>
-                                                        <span class="comment-date">{{ $comment->InsertDate->format('d M, Y')  }}</span>
+                                                        <span class="comment-author">{{$comment->users->username}}</span>
+                                                        <span class="comment-date">{{ $comment->created_at->format('d M, Y')  }}</span>
                                                     </div>
-                                                    <p class="comment-text">{{ $comment->Description }}</p>
+                                                    <p class="comment-text">{{ $comment->description }}</p>
                                                 </div>
                                             @endforeach
 
@@ -147,9 +147,9 @@
                                         <form class="add-comment-form" action="{{ route('comment.store') }}" method="POST">
                                             <h4>Add a Comment</h4>
                                             @csrf
-                                            <input type="hidden" name="NewsUUID" value="{{ $newsItem->NewsUUID }}">
+                                            <input type="hidden" name="news_id" value="{{ $newsItem->news_id }}">
                                             <div class="form-group">
-                                                <textarea placeholder="Your Comment" name="Description" required></textarea>
+                                                <textarea placeholder="Your Comment" name="description" required></textarea>
                                             </div>
                                             <button type="submit" class="btn btn-secondary">Submit Comment</button>
                                         </form>

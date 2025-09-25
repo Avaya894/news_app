@@ -17,25 +17,25 @@ class Comment extends Model
 
     public $timestamps = true;
 
-    const CREATED_AT = 'InsertDate';
-    const UPDATED_AT = 'ModifyDate';
+    const CREATED_AT = 'created_at';
+    const UPDATED_AT = 'modified_at';
 
     protected $fillable = [
-        'NewsUUID',
-        'UserUUID',
-        'Description',
-        'Status',
+        'news_id',
+        'user_id',
+        'description',
+        'status',
         'InsertPersonId',
         'ModifyPersonId'
     ];
 
     public function users()
     {
-        return $this->belongsTo(User::class, 'UserUUID', 'UserUUID');
+        return $this->belongsTo(User::class, 'user_id', 'user_id');
     }
 
     public function news() {
-        return $this->belongsTo(News::class, 'NewsUUID', 'NewsUUID');
+        return $this->belongsTo(News::class, 'news_id', 'news_id');
     }
 
     public static function boot()

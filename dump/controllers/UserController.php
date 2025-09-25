@@ -20,14 +20,14 @@ class UserController extends Controller
 
     // Store() -> Creates a new user 
     public function store(StoreUserRequest $request){
-        // Validates the request data (Username, Password)
+        // Validates the request data (Username, password)
         $validatedRequest = $request->validated();
 
         // Creates new user in the database
         $user = User::create([
-            'UserName' => $validatedRequest['UserName'],
-            'Password' => Hash::make($validatedRequest['Password']),
-            'Status' => 'On'
+            'username' => $validatedRequest['username'],
+            'password' => Hash::make($validatedRequest['password']),
+            'status' => 'On'
         ]);
 
         // Redirect to view('news.index')

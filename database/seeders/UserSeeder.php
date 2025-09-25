@@ -17,13 +17,13 @@ class UserSeeder extends Seeder
         User::factory(1)->create();
 
         User::create([
-            'UserName' => 'admin',
-            'Password' => 'password', 
-            'Status' => 'On',
+            'username' => 'admin',
+            'password' => 'password', 
+            'status' => 'On',
             'role' => 'admin',
-            'UserUUID' => Str::uuid(),
-            'InsertDate' => now(),
-            'ModifyDate' => now(),
+            'user_id' => Str::uuid(),
+            'created_at' => now(),
+            'modified_at' => now(),
         ]);
     }
 }

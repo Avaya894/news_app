@@ -20,14 +20,14 @@ class CommentFactory extends Factory
     {
         return [
             'CommentUUID' => Str::uuid(),
-            'NewsUUID' => News::factory(),       
-            'UserUUID' => User::factory(),
-            'Description' => $this->faker->sentence(12),
-            'Status' => 'On',
-            'InsertPersonUUID' => null,
-            'ModifyPersonUUID' => null,
-            'InsertDate' => now(),
-            'ModifyDate' => now(),
+            'news_id' => News::factory(),       
+            'user_id' => User::factory(),
+            'description' => $this->faker->sentence(12),
+            'status' => 'On',
+            'insert_by' => null,
+            'modified_by' => null,
+            'created_at' => now(),
+            'modified_at' => now(),
         ];
     }
 }

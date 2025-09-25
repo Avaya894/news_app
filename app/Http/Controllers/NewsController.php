@@ -36,19 +36,19 @@ class NewsController extends Controller
     // Store() -> Creates a new news item
     public function store(StoreNewsRequest $request)
     {
-        // Validates the request data (Title, Description)
+        // Validates the request data (title, description)
         $validatedRequest = $request->validated();
 
-        // Gets the UserUUID for the current User
-        $currentUser = Auth::user()->UserUUID;
+        // Gets the user_id for the current User
+        $currentUser = Auth::user()->user_id;
 
         // Create the news item in the database
         $news = News::create(
             [
-                'Title' => $validatedRequest['Title'],
-                'Description' => $validatedRequest['Description'],
-                'UserUUID' => $currentUser,
-                'Publish' => $validatedRequest['Publish']
+                'title' => $validatedRequest['title'],
+                'description' => $validatedRequest['description'],
+                'user_id' => $currentUser,
+                'publish' => $validatedRequest['publish']
             ]
         );
 
@@ -64,13 +64,13 @@ class NewsController extends Controller
     // Update() -> Updates the news item in the database
     public function update(UpdateNewsRequest $request, News $news)
     {
-        // Validates the request data (Title, Description)
+        // Validates the request data (title, description)
         $validatedRequest = $request->validated();
 
         // Update the news item with new data
-        $news->Title = $validatedRequest['Title'];
-        $news->Description = $validatedRequest['Description'];
-        $news->Publish = $validatedRequest['Publish'];
+        $news->title = $validatedRequest['title'];
+        $news->description = $validatedRequest['description'];
+        $news->publish = $validatedRequest['publish'];
 
         $news->save();
 
@@ -78,11 +78,11 @@ class NewsController extends Controller
         return redirect()->route('news.index')->with('success', 'News edited successfully!');
     }
 
-    public function updatePublishStatus(UpdateNewsRequest $request, News $news)
+    public function updatePublishstatus(UpdateNewsRequest $request, News $news)
     {
-        // Update the news::Status 
+        // Update the news::status 
         $news->update([
-            'Status' => $request->Status ? 'On' : 'Off',
+            'status' => $request->status ? 'On' : 'Off',
         ]);
 
         // Redirect to view('news.index')

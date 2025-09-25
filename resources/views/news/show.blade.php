@@ -3,7 +3,7 @@
         <div class="container">
             <header>
                 <h1>News Dashboard</h1>
-                <h3>Welcome! {{ Auth::user()->UserName  }}</h3>
+                <h3>Welcome! {{ Auth::user()->username  }}</h3>
                 <form method="POST" action={{ route('logout') }}>
                     @csrf
                     <button type="submit" class="btn btn-secondary">Logout</button>
@@ -18,16 +18,16 @@
                         <article class="news-card">
                             <div class="news-content">
                                 <div class="news-header">
-                                    <h2 class="news-title">{{ $news->Title }}</h2>
+                                    <h2 class="news-title">{{ $news->title }}</h2>
                                     <div class="news-actions">
-                                        <a href={{ route('news.edit', $news->NewsUUID) }}
+                                        <a href={{ route('news.edit', $news->news_id) }}
                                             class="btn btn-secondary"> Edit News </a>
                                     </div>
                                 </div>
-                                <p class="news-description">{{ $news->Description }}</p>
+                                <p class="news-description">{{ $news->description }}</p>
                                 <div class="news-meta">
-                                    <span class="author">By {{ $news->users->UserName }}</span>
-                                    <span class="date">{{ $news->InsertDate->format('d M, Y') }}</span>
+                                    <span class="author">By {{ $news->users->username }}</span>
+                                    <span class="date">{{ $news->created_at->format('d M, Y') }}</span>
                                 </div>
                             </div>
 
@@ -37,10 +37,10 @@
                                     @foreach ($news->comments as $comment)
                                         <div class="comment">
                                             <div class="comment-meta">
-                                                <span class="comment-author">{{$comment->users->UserName}}</span>
-                                                <span class="comment-date">{{ $comment->InsertDate->format('d M, Y')  }}</span>
+                                                <span class="comment-author">{{$comment->users->username}}</span>
+                                                <span class="comment-date">{{ $comment->created_at->format('d M, Y')  }}</span>
                                             </div>
-                                            <p class="comment-text">{{ $comment->Description }}</p>
+                                            <p class="comment-text">{{ $comment->description }}</p>
                                         </div>
                                     @endforeach
 
@@ -49,12 +49,12 @@
                                 <form class="add-comment-form" action="{{ route('comment.store') }}" method="POST">
                                     <h4>Add a Comment</h4>
                                     @csrf
-                                    <input type="hidden" name="NewsUUID" value="{{ $news->NewsUUID }}">
+                                    <input type="hidden" name="news_id" value="{{ $news->news_id }}">
                                     <div class="form-group">
-                                        <input type="text" placeholder="Your Name" name="UserName" required>
+                                        <input type="text" placeholder="Your Name" name="username" required>
                                     </div>
                                     <div class="form-group">
-                                        <textarea placeholder="Your Comment" name="Description" required></textarea>
+                                        <textarea placeholder="Your Comment" name="description" required></textarea>
                                     </div>
                                     <button type="submit" class="btn btn-secondary">Submit Comment</button>
                                 </form>

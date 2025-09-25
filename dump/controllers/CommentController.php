@@ -22,19 +22,19 @@ class CommentController extends Controller
     // Store() -> Creates a new comment for a news item
     public function store(StoreCommentRequest $request)
     {
-        // Validates the request data (NewsUUID, UserName, Description)
+        // Validates the request data (news_id, username, description)
         $validatedRequest = $request->validated();
 
-        // Gets the UserUUID for the given 'UserName' (currently hardcoded to 'admin')
-        $user = User::where('UserName', $validatedRequest['UserName'])->first();
+        // Gets the user_id for the given 'username' (currently hardcoded to 'admin')
+        $user = User::where('username', $validatedRequest['username'])->first();
 
         // Create the comment in the database
         $comments = Comment::create(
             [
-                'NewsUUID' => $validatedRequest['NewsUUID'],
-                'Description' => $validatedRequest['Description'],
-                'Status' => 'On',
-                'UserUUID' => $user->UserUUID
+                'news_id' => $validatedRequest['news_id'],
+                'description' => $validatedRequest['description'],
+                'status' => 'On',
+                'user_id' => $user->user_id
             ]
         );
 
@@ -66,14 +66,14 @@ class CommentController extends Controller
     // Update() -> Updates the comment 
     public function update(UpdateCommentRequest $request)
     {
-        // Validates the request data (NewUUID, Description)
+        // Validates the request data (NewUUID, description)
         $validatedRequest = $request->validated();
 
-        // Gets the comment item for the given NewsUUID
-        $comment = Comment::where('NewsUUID', $validatedRequest['NewsUUID'])->first();
+        // Gets the comment item for the given news_id
+        $comment = Comment::where('news_id', $validatedRequest['news_id'])->first();
 
         // Update the comment item with new data
-        $comment->Description = $validatedRequest['Description'];
+        $comment->description = $validatedRequest['description'];
         $comment->save();
 
         // Redirect to view('news.index')

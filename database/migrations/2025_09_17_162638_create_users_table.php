@@ -12,15 +12,15 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('users', function (Blueprint $table) {
-            $table->uuid('UserUUID')->primary();
-            $table->string('UserName');
-            $table->string('Password');
-            $table->enum('Status', ['On', 'Off'])->default('On');
+            $table->uuid('user_id')->primary();
+            $table->string('username');
+            $table->string('password');
+            $table->enum('status', ['On', 'Off'])->default('On');
             $table->enum('role', ['user', 'admin'])->default('user');
-            $table->uuid('InsertPersonUUID')->nullable();
-            $table->uuid('ModifyPersonUUID')->nullable();
-            $table->timestamp('InsertDate')->useCurrent();
-            $table->timestamp('ModifyDate')->useCurrent();
+            $table->uuid('insert_by')->nullable();
+            $table->uuid('modified_by')->nullable();
+            $table->timestamp('created_at')->useCurrent();
+            $table->timestamp('modified_at')->useCurrent();
         });
     }
 

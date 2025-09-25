@@ -43,7 +43,7 @@ class CategoryController extends Controller
         $category = Category::create([
             'Category' => $validated_data['Category'],
             'Tags'=> $validated_data['Tags'],
-            'Status' => 'On'
+            'status' => 'On'
         ]);
 
         // Redirect to view('news.index')

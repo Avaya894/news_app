@@ -11,30 +11,30 @@
                     <h2>Add New News Article</h2>
                     <form class="news-form" action=" {{ route('news.store') }}" method="POST">
                         @csrf
-                        @error('Title')
+                        @error('title')
                             <div>{{ $message }}</div>
                         @enderror
                         <div class="form-group">
-                            <label for="title">Title <span class="required">*</span></label>
-                            <input type="text" id="title" name="Title" placeholder="Enter news title" required>
+                            <label for="title">title <span class="required">*</span></label>
+                            <input type="text" id="title" name="title" placeholder="Enter news title" required>
                         </div>
 
                         <div class="form-group">
-                            <label for="description">Description <span class="required">*</span></label>
-                            <textarea id="description" name="Description" rows="8"
+                            <label for="description">description <span class="required">*</span></label>
+                            <textarea id="description" name="description" rows="8"
                                 placeholder="Enter detailed news description" required></textarea>
                             <div class="textarea-footer">
                                 <span class="word-count">0/5000 words</span>
                             </div>
                         </div>
-                        @error('Description')
+                        @error('description')
                             <div>{{ $message }}</div>
                         @enderror
 
                         <div class="form-group">
-                            <label for="published">Publish Status <span class="required">*</span></label>
-                            <select name="Publish" id="published" class="btn btn-secondary" required>
-                                <option value="Published">Publish</option>
+                            <label for="published">publish status <span class="required">*</span></label>
+                            <select name="publish" id="published" class="btn btn-secondary" required>
+                                <option value="Published">publish</option>
                                 <option value="Unpublished">Unpublish</option>
                             </select>
                         </div>

@@ -608,11 +608,11 @@ input:checked+.slider:after {
     }
 
     .table td:nth-of-type(1):before {
-        content: "Title:";
+        content: "title:";
     }
 
     .table td:nth-of-type(2):before {
-        content: "Description:";
+        content: "description:";
     }
 
     .table td:nth-of-type(3):before {
@@ -620,11 +620,11 @@ input:checked+.slider:after {
     }
 
     .table td:nth-of-type(4):before {
-        content: "Status:";
+        content: "status:";
     }
 
     .table td:nth-of-type(5):before {
-        content: "Publish:";
+        content: "publish:";
     }
 
     .table td:nth-of-type(6):before {

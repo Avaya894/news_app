@@ -14,15 +14,15 @@ class RegisterRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'UserName' => 'required|string|max:255|unique:users,UserName',
-            'Password' => 'required|string|max:255'
+            'username' => 'required|string|max:255|unique:users,username',
+            'password' => 'required|string|max:255'
         ];
     }
 
     public function messages()
     {
         return [
-            'UserName.unique' => 'The username has already been taken'
+            'username.unique' => 'The username has already been taken'
         ];
     }
 

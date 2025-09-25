@@ -18,14 +18,14 @@ class LoginController extends Controller
     // Store() -> Authenticates the user
     public function store(StoreLoginRequest $request)
     {
-        // Validates the request data (UserName, Password)
+        // Validates the request data (username, password)
         $credentials = $request->validated();
 
         // Attempt to log the user in via Auth facade
         if (
             Auth::attempt([
-                'UserName' => $credentials['UserName'],
-                'password' => $credentials['Password']
+                'username' => $credentials['username'],
+                'password' => $credentials['password']
             ])
         ) {
             $request->session()->regenerate();

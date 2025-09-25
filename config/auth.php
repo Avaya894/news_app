@@ -73,7 +73,7 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Resetting Passwords
+    | Resetting passwords
     |--------------------------------------------------------------------------
     |
     | These configuration options specify the behavior of Laravel's password
@@ -101,7 +101,7 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Password Confirmation Timeout
+    | password Confirmation Timeout
     |--------------------------------------------------------------------------
     |
     | Here you may define the number of seconds before a password confirmation

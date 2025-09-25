@@ -32,7 +32,7 @@ class NewsController extends Controller
     public function show(Request $request, $newsuuid)
     {
         // Get all available news items
-        $newsItem = News::with('users')->where('NewsUUID', $newsuuid)->first();
+        $newsItem = News::with('users')->where('news_id', $newsuuid)->first();
 
         // Return the view('news.index') with the news data
         return view('news.show', ['newsItem' => $newsItem]);
@@ -47,22 +47,22 @@ class NewsController extends Controller
     // Store() -> Creates a new news item
     public function store(StoreNewsRequest $request)
     {
-        // Validates the request data (Title, Description)
+        // Validates the request data (title, description)
         $validatedRequest = $request->validated();
 
-        $currentUser = Auth::user()->UserUUID;
+        $currentUser = Auth::user()->user_id;
 
-        // // Gets the UserUUID for the given 'UserName' (currently hardcoded to 'admin')
-        // $user = User::where('UserUUID', $currentUser)->first();
+        // // Gets the user_id for the given 'username' (currently hardcoded to 'admin')
+        // $user = User::where('user_id', $currentUser)->first();
 
         // Create the news item in the database
         $news = News::create(
             [
-                'Title' => $validatedRequest['Title'],
-                'Description' => $validatedRequest['Description'],
-                'Status' => 'On',
-                'UserUUID' => $currentUser,
-                'Publish' => $validatedRequest['Publish']
+                'title' => $validatedRequest['title'],
+                'description' => $validatedRequest['description'],
+                'status' => 'On',
+                'user_id' => $currentUser,
+                'publish' => $validatedRequest['publish']
             ]
         );
 
@@ -72,8 +72,8 @@ class NewsController extends Controller
     // Edit() -> Shows the form to edit a news item
     public function edit(Request $request, $newsuuid)
     {
-        // Gets the news item for the given NewsUUID
-        $news = News::where('NewsUUID', $newsuuid)->first();
+        // Gets the news item for the given news_id
+        $news = News::where('news_id', $newsuuid)->first();
 
         // Return view(news.edit) with the news data
         return view('news.edit', compact('news'));
@@ -82,16 +82,16 @@ class NewsController extends Controller
     // Update() -> Updates the news item in the database
     public function update(UpdateNewsRequest $request, $newsuuid)
     {
-        // Validates the request data (Title, Description)
+        // Validates the request data (title, description)
         $validatedRequest = $request->validated();
 
-        // Gets the news item for the given NewsUUID
-        $news = News::where('NewsUUID', $newsuuid)->first();
+        // Gets the news item for the given news_id
+        $news = News::where('news_id', $newsuuid)->first();
 
         // Update the news item with new data
-        $news->Title = $validatedRequest['Title'];
-        $news->Description = $validatedRequest['Description'];
-        $news->Publish = $validatedRequest['Publish'];
+        $news->title = $validatedRequest['title'];
+        $news->description = $validatedRequest['description'];
+        $news->publish = $validatedRequest['publish'];
 
         $news->save();
 
@@ -101,11 +101,11 @@ class NewsController extends Controller
 
     public function destroy(DestroyNewsRequest $request)
     {
-        // Validates the request data (NewsUUID)
+        // Validates the request data (news_id)
         $validatedRequest = $request->validated();
 
-        // Get the news for the given NewsUUID
-        $news = News::where('NewsUUID', $validatedRequest['NewsUUID'])->first();
+        // Get the news for the given news_id
+        $news = News::where('news_id', $validatedRequest['news_id'])->first();
 
         // Soft delete the news
         $news->delete();

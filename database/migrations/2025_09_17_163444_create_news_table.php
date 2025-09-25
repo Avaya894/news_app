@@ -11,17 +11,17 @@ return new class extends Migration {
     public function up(): void
     {
         Schema::create('news', function (Blueprint $table) {
-            $table->uuid('NewsUUID')->primary();
-            $table->string('Title');
-            $table->text('Description');
-            $table->enum('Status', ['On', 'Off'])->default('On');
-            $table->enum('Publish', ['Published', 'Unpublished'])->default('Unpublished')->nullable();
-            $table->uuid('InsertPersonUUID')->nullable();
-            $table->uuid('ModifyPersonUUID')->nullable();
-            $table->timestamp('InsertDate')->useCurrent();
-            $table->timestamp('ModifyDate')->useCurrent();
+            $table->uuid('news_id')->primary();
+            $table->string('title');
+            $table->text('description');
+            $table->enum('status', ['On', 'Off'])->default('On');
+            $table->enum('publish', ['Published', 'Unpublished'])->default('Unpublished')->nullable();
+            $table->uuid('insert_by')->nullable();
+            $table->uuid('modified_by')->nullable();
+            $table->timestamp('created_at')->useCurrent();
+            $table->timestamp('modified_at')->useCurrent();
 
-            $table->foreignUuid('UserUUID')->references('UserUUID')->on('users');
+            $table->foreignUuid('user_id')->references('user_id')->on('users');
         });
     }
 

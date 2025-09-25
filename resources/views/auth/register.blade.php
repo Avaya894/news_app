@@ -8,14 +8,14 @@
                     @csrf
                     <div class="form-group">
                         <label for="username">Username</label>
-                        <input type="text" id="username" name="UserName" placeholder="Username">
-                        @error('UserName')
+                        <input type="text" id="username" name="username" placeholder="Username">
+                        @error('username')
                             <div>{{ $message }}</div>
                         @enderror
                     </div>
                     <div class="form-group">
-                        <label for="password">Password</label>
-                        <input type="password" id="password" name="Password" placeholder="Password">
+                        <label for="password">password</label>
+                        <input type="password" id="password" name="password" placeholder="password">
                     </div>
                     <button type="submit" class="btn btn-secondary">Submit</button>
                 </form>

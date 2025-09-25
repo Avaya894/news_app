@@ -20,20 +20,20 @@ class NewsSeeder extends Seeder
             ->create();
 
         $news = News::create([
-            'Title' => 'Test News from Factory',
-            'Description' => 'This is the test news from the factory',
-            'Status' => 'On',
-            'Publish' => 'Unpublished',
-            'UserUUID' => User::factory()->create()->UserUUID,
-            'InsertPersonUUID' => null,
-            'ModifyPersonUUID' => null,
-            'InsertDate' => now(),
-            'ModifyDate' => now(),
+            'title' => 'Test News from Factory',
+            'description' => 'This is the test news from the factory',
+            'status' => 'On',
+            'publish' => 'Unpublished',
+            'user_id' => User::factory()->create()->user_id,
+            'insert_by' => null,
+            'modified_by' => null,
+            'created_at' => now(),
+            'modified_at' => now(),
         ]);
 
         Comment::factory(2)->create([
-            'NewsUUID' => $news->NewsUUID,
-            'UserUUID' => User::factory()->create()->UserUUID,
+            'news_id' => $news->news_id,
+            'user_id' => User::factory()->create()->user_id,
         ]);
     }
 

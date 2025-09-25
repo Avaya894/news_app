@@ -15,11 +15,11 @@ return new class extends Migration {
             $table->uuid('CategoryUUID')->primary();
             $table->string('Category');
             $table->string('Tags')->nullable();
-            $table->enum('Status', ['On', 'Off'])->default('On');
-            $table->uuid('InsertPersonUUID')->nullable();
-            $table->uuid('ModifyPersonUUID')->nullable();
-            $table->timestamp('InsertDate')->useCurrent();
-            $table->timestamp('ModifyDate')->useCurrent();
+            $table->enum('status', ['On', 'Off'])->default('On');
+            $table->uuid('insert_by')->nullable();
+            $table->uuid('modified_by')->nullable();
+            $table->timestamp('created_at')->useCurrent();
+            $table->timestamp('modified_at')->useCurrent();
         });
 
         // Creates new column User::(CategoryUUID) and foreignKey to Category::CategoryUUID

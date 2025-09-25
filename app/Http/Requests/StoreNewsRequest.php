@@ -22,18 +22,18 @@ class StoreNewsRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'Title' => 'required|string|max:255|unique:news,Title',
-            'Description' => 'required|string|max:5000',
-            'Publish' => 'required|string|max:255'
+            'title' => 'required|string|max:255|unique:news,title',
+            'description' => 'required|string|max:5000',
+            'publish' => 'required|string|max:255'
         ];
     }
 
     public function messages() {
         return [
-            'Title.required' => 'The title field is required.',
-            'Title.unique' => 'The title has already been taken.',
-            'Description.required' => 'The description field is required.',
-            'Description.max' => 'The description may not be greater than 255 characters.',
+            'title.required' => 'The title field is required.',
+            'title.unique' => 'The title has already been taken.',
+            'description.required' => 'The description field is required.',
+            'description.max' => 'The description may not be greater than 255 characters.',
         ];
     }
 }

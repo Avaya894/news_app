@@ -3,7 +3,7 @@
         <div class="container">
             <header>
                 <h1>News Dashboard</h1>
-                <h3>Welcome! {{ Auth::user()->UserName  }}</h3>
+                <h3>Welcome! {{ Auth::user()->username  }}</h3>
                 <form method="POST" action={{ route('logout') }}>
                     @csrf
                     <button type="submit" class="btn btn-secondary">Logout</button>
@@ -21,10 +21,10 @@
                                 <div class="comments-list">
                                     <div class="comment">
                                         <div class="comment-meta">
-                                            <span class="comment-author">{{$comment->users->UserName}}</span>
-                                            <span class="comment-date">{{ $comment->InsertDate->format('d M, Y')  }}</span>
+                                            <span class="comment-author">{{$comment->users->username}}</span>
+                                            <span class="comment-date">{{ $comment->created_at->format('d M, Y')  }}</span>
                                         </div>
-                                        <p class="comment-text">{{ $comment->Description }}</p>
+                                        <p class="comment-text">{{ $comment->description }}</p>
                                     </div>
                                     <div class="news-actions">
                                         <a href={{ route('comment.index', ['commentuuid' => $comment->commentUUID]) }}

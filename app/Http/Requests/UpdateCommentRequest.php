@@ -23,12 +23,12 @@ class UpdateCommentRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'NewsUUID' => [
+            'news_id' => [
                 'required',
                 'string',
-                Rule::exists('news', 'NewsUUID')
+                Rule::exists('news', 'news_id')
             ],
-            'Description' => [
+            'description' => [
                 'required',
                 'string',
                 'max:255'
@@ -38,8 +38,8 @@ class UpdateCommentRequest extends FormRequest
 
     public function messages() {
         return [
-            'NewsUUID.required' => 'The NewsUUID field is required',
-            'Description.required' => 'The description field is required.',
+            'news_id.required' => 'The news_id field is required',
+            'description.required' => 'The description field is required.',
         ];
     }
 }

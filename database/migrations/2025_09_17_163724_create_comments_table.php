@@ -13,15 +13,15 @@ return new class extends Migration
     {
         Schema::create('comments', function (Blueprint $table) {
             $table->uuid('CommentUUID')->primary();
-            $table->text('Description');
-            $table->enum('Status', ['On', 'Off'])->default('On');
-            $table->uuid('InsertPersonUUID')->nullable();
-            $table->uuid('ModifyPersonUUID')->nullable();
-            $table->timestamp('InsertDate')->useCurrent();
-            $table->timestamp('ModifyDate')->useCurrent();
+            $table->text('description');
+            $table->enum('status', ['On', 'Off'])->default('On');
+            $table->uuid('insert_by')->nullable();
+            $table->uuid('modified_by')->nullable();
+            $table->timestamp('created_at')->useCurrent();
+            $table->timestamp('modified_at')->useCurrent();
 
-            $table->foreignUuid('NewsUUID')->references('NewsUUID')->on('news');
-            $table->foreignUuid('UserUUID')->references('UserUUID')->on('users');
+            $table->foreignUuid('news_id')->references('news_id')->on('news');
+            $table->foreignUuid('user_id')->references('user_id')->on('users');
         });
     }
 

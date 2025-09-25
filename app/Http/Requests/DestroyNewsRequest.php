@@ -23,7 +23,7 @@ class DestroyNewsRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'NewsUUID' => [
+            'news_id' => [
                 'required',
                 'string',
             ]

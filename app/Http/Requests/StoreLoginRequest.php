@@ -23,14 +23,14 @@ class StoreLoginRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'UserName' => 'required|string|max:255|exists:users,UserName',
-            'Password' => 'required|string|max:255'
+            'username' => 'required|string|max:255|exists:users,username',
+            'password' => 'required|string|max:255'
         ];
     }
 
     public function messages() {
         return [
-            'UserName.exists' => "The username doesn't exists"
+            'username.exists' => "The username doesn't exists"
         ];
     }
 }

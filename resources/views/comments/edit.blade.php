@@ -14,10 +14,10 @@
                             @csrf
                             @method('PUT')
                             <h4>Edit a Comment</h4>
-                            <input type="hidden" name="NewsUUID" value="{{ $comment->NewsUUID }}">
+                            <input type="hidden" name="news_id" value="{{ $comment->news_id }}">
                             <div class="form-group">
-                                <textarea placeholder="Your Comment" name="Description" required>
-                                    {{ $comment->Description ?? ''}}
+                                <textarea placeholder="Your Comment" name="description" required>
+                                    {{ $comment->description ?? ''}}
                                 </textarea>
                             </div>
                             <button type="submit" class="btn btn-secondary">Submit Comment</button>
