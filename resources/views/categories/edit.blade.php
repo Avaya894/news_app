@@ -9,7 +9,7 @@
             <main class="form-page">
                 <div class="form-container">
                     <h2>Edit category</h2>
-                    <form class="news-form" action=" {{ route('category.update', $category->category_id) }}" method="POST">
+                    <form class="news-form" action=" {{ route('category.update', $category) }}" method="POST">
                         @csrf
                         @method('PUT')
                         @error('category')

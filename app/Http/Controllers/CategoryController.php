@@ -57,16 +57,15 @@ class categoryController extends Controller
     }
 
     // Update() -> Updates the category 
-    public function update(UpdatecategoryRequest $request, category $categories)
+    public function update(UpdatecategoryRequest $request, category $category)
     {
         // Validates the request data (category, tags)
         $validatedRequest = $request->validated();
 
-        // dd($category);
         // Update the category with new data
-        $categories->category = $validatedRequest['category'];
-        $categories->tags = $validatedRequest['tags'];
-        $categories->save();
+        $category->category = $validatedRequest['category'];
+        $category->tags = $validatedRequest['tags'];
+        $category->save();
 
         // Redirect to view('category.index')
         return redirect()->route('category.index')->with('success', 'category edited successfully!');
