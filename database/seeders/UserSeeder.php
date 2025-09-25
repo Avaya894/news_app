@@ -20,6 +20,7 @@ class UserSeeder extends Seeder
             'UserName' => 'admin',
             'Password' => 'password', 
             'Status' => 'On',
+            'role' => 'admin',
             'UserUUID' => Str::uuid(),
             'InsertDate' => now(),
             'ModifyDate' => now(),

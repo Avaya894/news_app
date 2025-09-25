@@ -16,7 +16,7 @@ class NewsController extends Controller
     public function index()
     {
         $news = News::with('users')->get();
-        
+
         // Return the view('news.index') with the news data
         return view('news.index', compact('news'));
     }
@@ -77,6 +77,18 @@ class NewsController extends Controller
         // Redirect to view('news.index')
         return redirect()->route('news.index')->with('success', 'News edited successfully!');
     }
+
+    public function updatePublishStatus(UpdateNewsRequest $request, News $news)
+    {
+        // Update the news::Status 
+        $news->update([
+            'Status' => $request->Status ? 'On' : 'Off',
+        ]);
+
+        // Redirect to view('news.index')
+        return redirect()->route('news.index')->with('success', 'News status edited successfully!');
+    }
+
 
     public function destroy(News $news)
     {

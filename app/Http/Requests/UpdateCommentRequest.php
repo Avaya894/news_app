@@ -23,7 +23,6 @@ class UpdateCommentRequest extends FormRequest
     public function rules(): array
     {
         return [
-            // 'NewsUUID' => 'required|exists:news,NewsUUID',
             'NewsUUID' => [
                 'required',
                 'string',

@@ -22,6 +22,12 @@ class UpdateNewsRequest extends FormRequest
      */
     public function rules(): array
     {
+        if ($this->routeIs('news.updatePublishStatus')) {
+            return [
+                'Status' => 'nullable',
+            ];
+        }
+
         return [
             'Title' => [
                 'required',
@@ -29,12 +35,13 @@ class UpdateNewsRequest extends FormRequest
                 'max:5000',
                 Rule::unique('news', 'Title')->ignore($this->route('news'), 'NewsUUID')
             ],
-            'Description' => 'required|string|max:255',
+            'Description' => 'required|string|max:5000',
             'Publish' => 'required|string|max:255'
         ];
     }
 
-    public function messages() {
+    public function messages()
+    {
         return [
             'Title.required' => 'The title field is required.',
             'Title.unique' => 'The title has already been taken.',

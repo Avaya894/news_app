@@ -26,7 +26,6 @@ class StoreCommentRequest extends FormRequest
     {
         return [
             'NewsUUID' => 'required|exists:news,NewsUUID',
-            'UserName' => 'required|string|exists:users,UserName',
             'Description' => [
                 'required',
                 'string',
@@ -38,7 +37,6 @@ class StoreCommentRequest extends FormRequest
     public function messages()
     {
         return [
-            'UserName.exists' => "The username doesn't exists",
             'Description.required' => 'The description field is required.',
             'Description.max' => 'The description may not be greater than 255 characters.',
         ];

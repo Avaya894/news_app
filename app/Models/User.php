@@ -22,11 +22,18 @@ class User extends Authenticatable
         'UserName',
         'Password',
         'Status',
+        'role',
         'InsertPersonId',
         'ModifyPersonId',
     ];
 
     protected $hidden = ['Password'];
+
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
+    }
+
 
     protected $casts = [
         'UserName' => 'string',

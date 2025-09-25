@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('UserName');
             $table->string('Password');
             $table->enum('Status', ['On', 'Off'])->default('On');
+            $table->enum('role', ['user', 'admin'])->default('user');
             $table->uuid('InsertPersonUUID')->nullable();
             $table->uuid('ModifyPersonUUID')->nullable();
             $table->timestamp('InsertDate')->useCurrent();

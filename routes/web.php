@@ -24,7 +24,13 @@ Route::prefix('/auth')->group(function () {
 });
 
 Route::resource('news', NewsController::class)->middleware('auth');
+
+Route::patch('/news/{news}/status', [NewsController::class, 'updatePublishStatus'])
+->name('news.updatePublishStatus')
+->middleware('auth');
+
 Route::resource('category', CategoryController::class)->middleware('auth');
+
 Route::resource('comment', CommentController::class)->middleware('auth');
 
 // Route::prefix('/comment')->group(function () {

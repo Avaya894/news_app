@@ -9,6 +9,7 @@ use App\Http\Requests\UpdateCommentRequest;
 use App\Models\Comment;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class CommentController extends Controller
 {
@@ -26,7 +27,8 @@ class CommentController extends Controller
         $validatedRequest = $request->validated();
 
         // Gets the UserUUID for the given 'UserName' (currently hardcoded to 'admin')
-        $user = User::where('UserName', $validatedRequest['UserName'])->first();
+        // $user = User::where('UserName', $validatedRequest['UserName'])->first();
+        $user = Auth::user();
 
         // Create the comment in the database
         $comments = Comment::create(
